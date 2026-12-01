@@ -11,27 +11,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Word World">
 <meta name="theme-color" content="#2a1b2c">
-<link rel="stylesheet" href="fonts.css?v=202612010230">
-<link rel="stylesheet" href="ui.css?v=202612010230">
+<link rel="stylesheet" href="fonts.css?v=202612010502">
+<link rel="stylesheet" href="ui.css?v=202612010502">
 <!-- Backend. On claude.ai these two files stand in for the database (progress stays in this browser).
      On the real site, load supabase-js and config.js here instead. -->
-<script src="bank.js?v=202612010230"></script>
-<script src="probes.js?v=202612010230"></script>
-<script src="rude.js?v=202612010230"></script>
-<script src="vendor/supabase.js?v=202612010230"></script>
-<script src="config.js?v=202612010230"></script>
-<script src="common.js?v=202612010230"></script>
-<script src="zh.js?v=202612010230"></script>
-<script src="audio.js?v=202612010230"></script>
-<script src="patterns.js?v=202612010230"></script>
-<script src="pool.js?v=202612010230"></script>
-<script src="first.js?v=202612010230"></script>
-<script src="picker.js?v=202612010230"></script>
-<script src="img/words/pics.js?v=202612010230"></script>
-<script src="img/school/pics.js?v=202612010230"></script>
-<script src="story.js?v=202612010230"></script>
-<script src="pairs.js?v=202612010230"></script>
-<script src="voice.js?v=202612010230"></script>
+<script src="bank.js?v=202612010502"></script>
+<script src="probes.js?v=202612010502"></script>
+<script src="rude.js?v=202612010502"></script>
+<script src="vendor/supabase.js?v=202612010502"></script>
+<script src="config.js?v=202612010502"></script>
+<script src="common.js?v=202612010502"></script>
+<script src="zh.js?v=202612010502"></script>
+<script src="audio.js?v=202612010502"></script>
+<script src="patterns.js?v=202612010502"></script>
+<script src="pool.js?v=202612010502"></script>
+<script src="first.js?v=202612010502"></script>
+<script src="picker.js?v=202612010502"></script>
+<script src="img/words/pics.js?v=202612010502"></script>
+<script src="img/school/pics.js?v=202612010502"></script>
+<script src="story.js?v=202612010502"></script>
+<script src="pairs.js?v=202612010502"></script>
+<script src="voice.js?v=202612010502"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -141,17 +141,17 @@
   <div id="full" class="modal full" hidden><div class="journal"><div class="cover"></div><article class="page paper modal-card"><button type="button" class="pgclose" id="fullClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div id="fullBody"></div></article></div></div>
 </div>
 
-<script src="vendor/three.min.js?v=202612010230"></script>
-<script src="vendor/GLTFLoader.js?v=202612010230"></script>
-<script src="models/hero.js?v=202612010230"></script>
-<script src="models/heroidle.js?v=202612010230"></script>
-<script src="models/tower.js?v=202612010230"></script>
-<script src="models/pod.js?v=202612010230"></script>
-<script src="models/tree.js?v=202612010230"></script>
-<script src="models/watchfire.js?v=202612010230"></script><!-- night watch (raid team): the watch-fire he owns -->
-<script src="world3d.js?v=202612010230"></script>
-<script src="orbit3d.js?v=202612010230"></script>
-<script src="raid3d.js?v=202612010230"></script><!-- night watch (raid team): the island test as a watch at the gate -->
+<script src="vendor/three.min.js?v=202612010502"></script>
+<script src="vendor/GLTFLoader.js?v=202612010502"></script>
+<script src="models/hero.js?v=202612010502"></script>
+<script src="models/heroidle.js?v=202612010502"></script>
+<script src="models/tower.js?v=202612010502"></script>
+<script src="models/pod.js?v=202612010502"></script>
+<script src="models/tree.js?v=202612010502"></script>
+<script src="models/watchfire.js?v=202612010502"></script><!-- night watch (raid team): the watch-fire he owns -->
+<script src="world3d.js?v=202612010502"></script>
+<script src="orbit3d.js?v=202612010502"></script>
+<script src="raid3d.js?v=202612010502"></script><!-- night watch (raid team): the island test as a watch at the gate -->
 <script>
 (function () {
   const W = window.WT, $ = id => document.getElementById(id);
@@ -3725,22 +3725,34 @@
   }
   const kindOk = (w, k) => k === "picture" ? picClueOk(w) : k === "zh" ? !!w.meaning_zh : k === "sentence" ? !!sentenceFor(w) : true;
   const notRight = w => (w.id in q.results) ? !q.results[w.id] : (w.wrong_streak || 0) > 0;
+  // The order (the tutor, 1 December): he guessed the next word from the fixed turns (A, B, A, B). Now:
+  //   * 2 new words (or 1): each twice, plus ONE older word twice, all in a fully random order (a word may come twice in a
+  //     row); the older word is picked at random from every word he has met before, today's old words included;
+  //   * 3 or more new words (the tutor's extra words): no older word; each new word once, in a random order, then a word
+  //     not right yet once more.
+  // The older word is practice only: no diamond, no change to its schedule (checkMixed).
+  // Random, but the same for the same level: a level started again on another device gets the same questions, so his saved
+  // tries still match (a different level, a different day: a different order).
+  function seeded(key) { let h = 2166136261; for (const c of String(key)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+  let mixRnd = Math.random;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(mixRnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function oneOlder(day, news) {
+    const ids = new Set(news.map(w => w.id));
+    const pool = words.filter(w => !ids.has(w.id) && (w.level >= 1) && w.quest_day && w.quest_day !== day);
+    pool.sort((a, b) => String(a.id) < String(b.id) ? -1 : 1);
+    return pool.length ? [pool[Math.floor(mixRnd() * pool.length)]] : [];
+  }
   function planMixed(news, olds) {
-    const A = news[0], B = news[1];
     let seq;
-    // more than 2 new words (the tutor's extra words, 27 November): each new word once, the older words after the first
-    // and the second, then the first new word not right yet once more (at the end, if it is not the last already)
     if (news.length > 2) {
-      seq = news.slice(0, 1).concat(olds.slice(0, 1), news.slice(1, 2), olds.slice(1, 2), news.slice(2));
+      seq = shuffle(news.slice());
       const x = news.find(notRight);
-      if (x && seq[seq.length - 1] !== x) seq.push(x);
-    }
-    else if (!olds.length) seq = B ? [A, B, A, B] : [A];
-    else {
-      seq = [A, olds[0], B, olds[1]].filter(Boolean);
-      const x = news.find(notRight) || A;
-      if (seq[seq.length - 1] !== x) seq.push(x);
-      else { for (let j = 1; j < seq.length; j++) if (seq[j - 1] !== x && seq[j] !== x) { seq.splice(j, 0, x); break; } }
+      if (x) seq.push(x);
+    } else {
+      seq = [];
+      news.forEach(w => seq.push(w, w));
+      (olds || []).slice(0, 1).forEach(w => seq.push(w, w));
+      shuffle(seq);
     }
     const used = {}, out = []; let p = 0;
     seq.forEach(w => {
@@ -3793,7 +3805,8 @@
   }
   function expandMix() {
     const it = cur(), saved = mixSaved();
-    const plan = saved || planMixed(it.news, q.practice ? [] : olderWords(q.day, q.mixSkip));
+    mixRnd = seeded((q.row && q.row.id) || today() + "|" + q.day);
+    const plan = saved || planMixed(it.news, q.practice || it.news.length > 2 ? [] : oneOlder(q.day, it.news));
     // the saved tries, in order: a right one closes the first open question of that word and clue, any other marks it tried
     (q.mixAtt || []).forEach(a => { const x = plan.find(y => !y.done && y.w.id === a.word_id && y.kind === a.step); if (x) { x.tried = true; if (a.correct) x.done = true; } });
     q.items.splice(q.i, 1, ...plan);
@@ -4644,7 +4657,7 @@
     let at = q.i + 1; while (at < q.items.length && q.items[at].part === "review") at++;
     q.items.splice(at, 0, ...steps.map(st => ({ w, type: "review", step: st, part: "review", extra: true })));
   }
-  // A mixed-round clue: logged; an older word not right on the first try comes back tomorrow; a first-try older word pays one diamond.
+  // A mixed-round clue: logged. An older word is practice only: no diamond, its schedule unchanged (the tutor, 1 December).
   async function checkMixed(val) {
     const it = cur(), w = it.w, k = w.word, a = norm(val);
     if (!a || q.busy) return;
@@ -4652,10 +4665,7 @@
     it.tried = true; q.busy = true; mixSave(qq);
     await lvAttempt(w, "mixed", it.kind, a, right, w.level, w.level, hn);
     if (right) { it.done = true; mixSave(qq); }   // kept: after a reload this question is behind him
-    if (first && it.older && !practising()) {
-      if (!right) { const tm = W.addDays(today(), 1), patch = { wrong_streak: (w.wrong_streak || 0) + 1 }; if (!w.due || w.due > tm) patch.due = tm; await saveWord(w, patch); }
-      else if (!q.mixPaid.has(w.id)) { q.mixPaid.add(w.id); paid = true; await saveQuest(q.row, { diamonds_earned: (q.row.diamonds_earned || 0) + 1 }); renderStats(); }
-    }
+    // an older word here is practice only (the tutor, 1 December): no diamond, its schedule unchanged
     if (q !== qq || cur() !== it) return;
     q.busy = false;
     if (right) { showRight(w, first, it.older ? "old" : "memory", paid ? GEM_STAMP : MEM_STAMP); later(nextStep, first ? 1400 : 1000); }
