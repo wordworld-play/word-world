@@ -232,6 +232,8 @@
       });
       const lastT = q.tries[q.tries.length - 1];
       q.right = !!lastT.a.correct; q.firstRight = !!q.tries[0].a.correct; q.maxHints = Math.max.apply(null, q.tries.map(x => x.hints || 0));
+      // the third hint shows the whole word: right after that is not "right the first time" (the tutor, 1 December)
+      q.saw = (q.tries[0].hints || 0) >= 3; if (q.saw) q.firstRight = false;
       q.look = q.tries.some(x => x.look);
     });
     return qs;
@@ -248,15 +250,16 @@
     }).join("") + "</ol>";
   }
   function qHtml(head, how, q, o) {
-    const res = o && o.res ? o.res(q) : q.firstRight ? "Right the first time" : q.right ? "Right on try " + q.tries.length : "Not yet right";
+    const res = o && o.res ? o.res(q) : q.firstRight ? "Right the first time" : q.saw && q.right && q.tries.length === 1 ? "Right after seeing the word" : q.right ? "Right on try " + q.tries.length : "Not yet right";
     return '<div class="tdv-q"><div class="tdv-qh"><b class="tdv-w">' + head + "</b>" + (how ? '<span class="tdv-how">' + how + "</span>" : "") +
       '<span class="tdv-res ' + (q.firstRight ? "tdv-ok" : "") + '">' + res + "</span></div>" + triesHtml(q, o) + "</div>";
   }
   function typingSummary(qs, one, more) {
-    const n = qs.length, fr = qs.filter(q => q.firstRight).length, later = qs.filter(q => !q.firstRight && q.right), never = qs.filter(q => !q.right).length;
+    const n = qs.length, fr = qs.filter(q => q.firstRight).length, saw = qs.filter(q => q.saw && q.right && q.tries.length === 1).length, later = qs.filter(q => !q.firstRight && q.right && !(q.saw && q.tries.length === 1)), never = qs.filter(q => !q.right).length;
     const two = later.every(q => q.tries.length === 2);
     const bits = [];
     if (fr) bits.push(fr + " right the first time");
+    if (saw) bits.push(saw + " right after seeing the word");
     if (later.length) bits.push(later.length + " needed " + (two ? "a second try" : "more than one try"));
     if (never) bits.push(never + " not yet right");
     const h = qs.reduce((s, q) => s + q.maxHints, 0), lk = qs.filter(q => q.look).length;
