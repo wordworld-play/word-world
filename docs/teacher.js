@@ -272,7 +272,8 @@
       const w = sv.w, typed = [...new Set(sv.typed)].filter(Boolean);
       return '<li><b class="ww">' + esc(sv.word) + '</b><span class="sl-d">' +
         (typed.length ? "He wrote " + typed.map(v => "<i>" + esc(v) + "</i>").join(" and ") + " · " + rel(sv.last) + (sv.laterRight ? ". Right later." : "") : "Not yet right the last " + (w ? w.wrong_streak : 2) + " times") + "</span>" +
-        (w && w.level > 0 ? (w.due === tomorrow ? '<span class="tagok">In tomorrow\'s game</span>' : '<button type="button" class="mini" data-retest="' + w.id + '">Add to tomorrow\'s game</button>') : "") + "</li>";
+        // no button any more (the tutor, 3 December: the ladder 1, 4, 14 days only); just when the game brings it back
+        (w && w.level > 0 ? '<span class="tagok">' + (w.level >= W.DIAMOND || !w.due ? "Star word: not coming back" : w.due <= t ? "In today's game" : w.due === tomorrow ? "In tomorrow's game" : "Next in the game: " + esc(W.niceDate(w.due))) + "</span>" : "") + "</li>";
     }).join("") + "</ul>" + (tp.length > 8 ? '<p class="lead">And ' + (tp.length - 8) + " more.</p>" : "")
       : '<p class="lead">Nothing to practise from the last 7 days: every word was right the first time.</p>';
     const P = window.WW_PATTERNS;
@@ -1353,7 +1354,7 @@
     const rows = words.map(w => '<tr data-id="' + w.id + '"><td>' + (w.quest_day ? "<b>" + w.quest_day + "</b>" + (isTest(w.quest_day) ? '<br><span class="muted">test</span>' : "") : '<span class="tagw">none yet</span>') + "</td><td>" + picHtml(w) + "</td><td><b>" + esc(w.word) + '</b><br><span class="muted">' + esc(w.chunks) + (w.focus ? ' · letters in colour <b class="hot">' + esc(w.focus) + "</b>" : "") + "</span>" + "</td>" +
       "<td>" + esc(w.meaning_en) + '<br><span class="muted zh">' + esc(w.meaning_zh) + "</span></td>" +
       "<td>" + (w.approved ? '<span class="tagok">in the game</span>' : '<span class="tagw">hidden</span>') + "</td>" +
-      "<td>" + (ladder[w.level] || "") + (w.level > 0 && w.level < W.DIAMOND ? '<br><span class="muted">next on ' + (w.due <= t ? "today" : esc(w.due)) + "</span>" : "") + (w.wrong_streak ? '<br><span class="ny">not yet right ' + w.wrong_streak + " times in a row</span>" : "") + (w.level > 0 ? '<br><button type="button" class="ghost mini" data-retest="' + w.id + '">Add to tomorrow\'s game</button>' : "") + "</td>" +
+      "<td>" + (ladder[w.level] || "") + (w.level > 0 && w.level < W.DIAMOND ? '<br><span class="muted">next in the game: ' + (w.due <= t ? "today" : w.due === W.addDays(t, 1) ? "tomorrow" : esc(W.niceDate(w.due))) + "</span>" : "") + (w.wrong_streak ? '<br><span class="ny">not yet right ' + w.wrong_streak + " times in a row</span>" : "") + "</td>" +
       "<td>" + esc(w.student_sentence) + '</td><td><button type="button" class="ghost mini" data-edit="' + w.id + '">Change</button></td></tr>').join("");
     return '<p class="lead">Every word with all its details: the beats, a picture, the letters in colour, the short talk. A word you add or paste here is hidden from him: it waits in “Words set aside” until you put it in a level.</p>' +
       '<div class="row"><button type="button" id="addBtn">Add a word with every detail</button><button type="button" class="ghost" id="bulkBtn">Paste many words</button></div>' +
