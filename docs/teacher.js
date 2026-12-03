@@ -906,7 +906,7 @@
       '<div class="ln-wt"><div class="ln-top"><b class="ln-word">' + esc(w.word) + "</b>" + (w.meaning_zh ? '<span class="zh" lang="zh-CN">' + esc(w.meaning_zh) + "</span>" : "") + "</div>" +
       (w.sentence_en ? '<div class="ln-sen">' + esc(w.sentence_en) + "</div>" : "") +
       '<div class="ln-tags"><span class="ln-src">' + esc(src) + '</span><span class="ln-st ' + (it.row ? "set\">Set" : "plan\">The game’s choice for now") + "</span>" + (it.row && it.row.extra ? '<span class="ln-st ln-extra">your extra word</span>' : "") + (noRec(w.word) ? NOREC_TAG : "") + "</div></div>" +
-      '<div class="ln-acts"><button type="button" class="ghost mini" data-ln-edit="' + i + '">Edit</button><button type="button" class="ghost mini" data-ln-pause="' + i + '">Pause</button></div>' +
+      '<div class="ln-acts"><button type="button" class="ghost mini" data-ln-edit="' + i + '">Edit</button><button type="button" class="ghost mini" data-ln-replace="' + i + '">Replace</button><button type="button" class="ghost mini" data-ln-pause="' + i + '">Pause</button></div>' +
       '<div class="ln-ed" hidden></div></li>';
   }
   function trayHtml() {
@@ -963,6 +963,30 @@
     view.querySelectorAll("[data-ln-pause]").forEach(b => b.onclick = async () => {
       b.disabled = true;
       if (await entryAside(lineItems[+b.dataset.lnPause])) await reload(); else b.disabled = false;
+    });
+    // "Replace" (the tutor, 3 December): another word of her choice in this word's place, in one step. The old word goes to
+    // Words set aside (as Pause does); the new one takes its place on the same level, with the Chinese and sentence she types.
+    view.querySelectorAll("[data-ln-replace]").forEach(b => b.onclick = () => {
+      const it = lineItems[+b.dataset.lnReplace], w = it.row || it.plan, li = b.closest(".ln-w"), box = li.querySelector(".ln-ed");
+      box.hidden = false;
+      box.innerHTML = '<p class="fh">Instead of <b>' + esc(w.word) + '</b> on level ' + it.d + ':</p>' + wordForm({ id: "lnRepF", go: "Replace" });
+      const f = box.querySelector("form"), err = f.querySelector("[data-err]");
+      f.querySelector("[data-cancel]").onclick = () => { box.hidden = true; box.innerHTML = ""; };
+      fe(f, "word").focus();
+      f.onsubmit = async ev => {
+        ev.preventDefault(); err.textContent = "";
+        const word = asTyped(fe(f, "word").value), zh = fe(f, "zh").value.trim(), sen = fe(f, "sen").value.replace(/\s+/g, " ").trim();
+        const dup = word && words.find(x => W.key(x.word) === W.key(word));
+        if (dup) { err.textContent = "“" + dup.word + "” is already one of his words" + (dup.quest_day ? " (level " + dup.quest_day + ")" : !dup.approved ? " (in Words set aside)" : "") + "."; return; }
+        const bad = textIssue(word, zh, sen); if (bad) { err.textContent = bad; return; }
+        f.querySelector("button[type=submit]").disabled = true;
+        if (!(await entryAside(it))) { f.querySelector("button[type=submit]").disabled = false; err.textContent = "Could not take the old word out. Try again."; return; }
+        const pr = poolRow(word), row = { student_id: student.id, word, chunks: pr && W.key(String(pr[1]).replace(/-/g, "")) === W.key(word) ? pr[1] : word, meaning_en: pr ? pr[2] : "", meaning_zh: zh, sentence_en: sen,
+          sentence_zh: pr && pr[4] === sen ? pr[5] : "", approved: true, quest_day: it.d, level: 0, sort_order: nextOrder(), extra: !!(it.row && it.row.extra) };
+        const { error } = await sb.from("words").insert(row);
+        if (error) { err.textContent = error.message; f.querySelector("button[type=submit]").disabled = false; await reload(); return; }
+        await reload();
+      };
     });
     view.querySelectorAll("[data-ln-edit]").forEach(b => b.onclick = () => {
       const it = lineItems[+b.dataset.lnEdit], w = it.row || it.plan, li = b.closest(".ln-w"), box = li.querySelector(".ln-ed");
