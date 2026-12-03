@@ -926,9 +926,49 @@
       '<label class="f">The word' + '<span class="fh">As he should write it: February, don\'t. A word that is not in the game\'s word list has no recording: his laptop\'s own voice says it.</span><input type="text" name="word" value="' + esc(o.word || "") + '"' + (o.lockWord ? " readonly" : "") + "></label>" +
       '<label class="f">Its Chinese meaning<span class="fh">Short, for him to read.</span><input type="text" name="zh" lang="zh-CN" value="' + esc(o.zh || "") + '"></label>' +
       '<label class="f wide">An English sentence with the word<span class="fh">One short sentence (' + SENT_WORDS + ' words at most) that holds the word. He copies it in the game.</span><input type="text" name="sen" value="' + esc(o.sen || "") + '"></label>' +
+      // the rest of a full card (the tutor, 3 December): the sentence's Chinese, the beats, a picture
+      '<label class="f wide">The sentence in Chinese<span class="fh">Shown under the English sentence in his game.</span><input type="text" name="senzh" lang="zh-CN" value="' + esc(o.senZh || "") + '"></label>' +
+      '<label class="f">Beats<span class="fh">The word cut into its beats with "-", e.g. a-part-ment. Filled in for you; check it.</span><input type="text" name="beats" value="' + esc(o.beats || "") + '"></label>' +
+      '<label class="f">Picture (optional)<span class="fh">A photo or a saved picture for his word card.</span><input type="file" name="pic" accept="image/*">' + (o.pic ? '<img src="' + o.pic + '" alt="" class="prev">' : "") + "</label>" +
       (o.level ? '<label class="f">Level<span class="fh">His next level is ' + nextLevel() + '.</span><input type="number" name="level" min="1" max="' + LEVELS + '" value="' + o.level + '"></label>' : "") +
       '<div class="ln-repslot wide"></div>' +
       '<div class="row wide"><button type="submit">' + esc(o.go) + '</button><button type="button" class="ghost" data-cancel>Cancel</button><span class="err" data-err></span></div></form>';
+  }
+  // Beats for a word: the game's own (its word list) when it has them, else a plain guess by vowel groups (VCV: V-CV;
+  // VCCV: VC-CV; VCCCV: VCC-CV; a final silent e stays). She checks and corrects it on the form.
+  function beatsFor(word) {
+    const pr = poolRow(word); if (pr && W.key(String(pr[1]).replace(/-/g, "")) === W.key(word)) return pr[1];
+    const w = String(word || ""); if (!/^[A-Za-z]+$/.test(w) || w.length < 4) return w;
+    if (/[b-df-hj-np-tv-z]le$/i.test(w) && w.length > 4) { const st = w.slice(0, -3); return (st.length >= 4 ? beatsFor(st) : st) + "-" + w.slice(-3); }   // ket-tle, ta-ble
+    const isV = (c, i) => /[aeiouy]/i.test(c) && !(i === w.length - 1 && /e/i.test(c) && i > 0 && !/[aeiouy]/i.test(w[i - 1]));
+    const groups = []; let i = 0;
+    while (i < w.length) { if (isV(w[i], i)) { const st = i; while (i < w.length && isV(w[i], i)) i++; groups.push([st, i]); } else i++; }
+    if (groups.length < 2) return w;
+    const cuts = [];
+    for (let g = 0; g < groups.length - 1; g++) {
+      const a = groups[g][1], b = groups[g + 1][0], n = b - a, cl = w.slice(a, b).toLowerCase();
+      cuts.push(n <= 1 ? a : /ck$/.test(cl) ? b : n >= 2 && /(ph|th|sh|ch|wh)$/.test(cl) ? b - 2 : a + n - 1);   // ph, th, sh, ch, wh stay together; ck stays with the beat before
+    }
+    let out = "", last = 0; cuts.forEach(c => { out += w.slice(last, c) + "-"; last = c; }); return out + w.slice(last);
+  }
+  // the Beats box follows the word as she types it, until she changes the beats herself
+  function wireBeats(f) {
+    const b = fe(f, "beats"), wd = fe(f, "word"); let mine = !!b.value && b.value !== beatsFor(wd.value);
+    b.oninput = () => { mine = true; };
+    wd.addEventListener("input", () => { if (!mine) b.value = beatsFor(asTyped(wd.value)); });
+  }
+  // The full card's extra boxes: { senZh, beats, picture } (picture only when a file was chosen), or { err }
+  async function cardExtras(f, word) {
+    const senZh = (fe(f, "senzh").value || "").replace(/\s+/g, " ").trim();
+    const bx = fe(f, "beats");
+    let beats = (bx.value || "").replace(/\s+/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || word;
+    // the word was changed and the beats were left as they were: new beats for the new word
+    if (W.key(beats.replace(/-/g, "")) !== W.key(word) && bx.value === bx.defaultValue) beats = beatsFor(word);
+    if (W.key(beats.replace(/-/g, "")) !== W.key(word)) return { err: "The beats must spell the word (" + word + ")." };
+    const out = { senZh, beats };
+    const file = fe(f, "pic").files && fe(f, "pic").files[0];
+    if (file) { const data = await W.shrinkImage(file, 480); if (!data) return { err: "That picture could not be read." }; out.picture = data; }
+    return out;
   }
   const firstFree = () => { let d = nextLevel(); while (d <= LEVELS && isTest(d)) d++; return Math.min(d, LEVELS); };
   function wireLine() {
@@ -942,7 +982,7 @@
     $("lnAddBtn").onclick = () => {
       const box = $("lnAdd"); box.hidden = false;
       box.innerHTML = '<div class="edit"><h3>Add your own word</h3>' + wordForm({ id: "lnAddF", level: firstFree(), go: "Add the word" }) + "</div>";
-      const f = $("lnAddF"), err = f.querySelector("[data-err]");
+      const f = $("lnAddF"), err = f.querySelector("[data-err]"); wireBeats(f);
       f.querySelector("[data-cancel]").onclick = () => { box.hidden = true; box.innerHTML = ""; };
       fe(f, "level").oninput = () => { const s = f.querySelector(".ln-repslot"); if (s) s.innerHTML = ""; };
       f.onsubmit = async ev => {
@@ -952,8 +992,9 @@
         const dup = words.find(x => W.key(x.word) === W.key(word));
         if (dup) { err.textContent = "“" + dup.word + "” is already one of his words" + (dup.quest_day ? " (level " + dup.quest_day + ")" : !dup.approved ? " (in Words set aside)" : "") + "."; return; }
         if (extrasOf(d).length >= EXTRA_MAX) { err.textContent = extraFull(d); return; }   // an extra word: never the replace question
-        const pr = poolRow(word), row = { student_id: student.id, word, chunks: pr && W.key(String(pr[1]).replace(/-/g, "")) === W.key(word) ? pr[1] : word, meaning_en: pr ? pr[2] : "", meaning_zh: zh, sentence_en: sen,
-          sentence_zh: pr && pr[4] === sen ? pr[5] : "", approved: true, quest_day: d, level: 0, sort_order: nextOrder(), extra: true };
+        const xa = await cardExtras(f, word); if (xa.err) { err.textContent = xa.err; return; }
+        const pr = poolRow(word), row = Object.assign({ student_id: student.id, word, chunks: xa.beats, meaning_en: pr ? pr[2] : "", meaning_zh: zh, sentence_en: sen,
+          sentence_zh: xa.senZh || (pr && pr[4] === sen ? pr[5] : ""), approved: true, quest_day: d, level: 0, sort_order: nextOrder(), extra: true }, xa.picture ? { picture: xa.picture } : {});
         const { error } = await sb.from("words").insert(row);
         if (error) { err.textContent = error.message; return; }
         openFolds["wk" + (weekOf(d) ? "w" + weekOf(d).number : "")] = true;
@@ -971,7 +1012,7 @@
       const it = lineItems[+b.dataset.lnReplace], w = it.row || it.plan, li = b.closest(".ln-w"), box = li.querySelector(".ln-ed");
       box.hidden = false;
       box.innerHTML = '<p class="fh">Instead of <b>' + esc(w.word) + '</b> on level ' + it.d + ':</p>' + wordForm({ id: "lnRepF", go: "Replace" });
-      const f = box.querySelector("form"), err = f.querySelector("[data-err]");
+      const f = box.querySelector("form"), err = f.querySelector("[data-err]"); wireBeats(f);
       f.querySelector("[data-cancel]").onclick = () => { box.hidden = true; box.innerHTML = ""; };
       fe(f, "word").focus();
       f.onsubmit = async ev => {
@@ -980,10 +1021,11 @@
         const dup = word && words.find(x => W.key(x.word) === W.key(word));
         if (dup) { err.textContent = "“" + dup.word + "” is already one of his words" + (dup.quest_day ? " (level " + dup.quest_day + ")" : !dup.approved ? " (in Words set aside)" : "") + "."; return; }
         const bad = textIssue(word, zh, sen); if (bad) { err.textContent = bad; return; }
+        const xa = await cardExtras(f, word); if (xa.err) { err.textContent = xa.err; return; }
         f.querySelector("button[type=submit]").disabled = true;
         if (!(await entryAside(it))) { f.querySelector("button[type=submit]").disabled = false; err.textContent = "Could not take the old word out. Try again."; return; }
-        const pr = poolRow(word), row = { student_id: student.id, word, chunks: pr && W.key(String(pr[1]).replace(/-/g, "")) === W.key(word) ? pr[1] : word, meaning_en: pr ? pr[2] : "", meaning_zh: zh, sentence_en: sen,
-          sentence_zh: pr && pr[4] === sen ? pr[5] : "", approved: true, quest_day: it.d, level: 0, sort_order: nextOrder(), extra: !!(it.row && it.row.extra) };
+        const pr = poolRow(word), row = Object.assign({ student_id: student.id, word, chunks: xa.beats, meaning_en: pr ? pr[2] : "", meaning_zh: zh, sentence_en: sen,
+          sentence_zh: xa.senZh || (pr && pr[4] === sen ? pr[5] : ""), approved: true, quest_day: it.d, level: 0, sort_order: nextOrder(), extra: !!(it.row && it.row.extra) }, xa.picture ? { picture: xa.picture } : {});
         const { error } = await sb.from("words").insert(row);
         if (error) { err.textContent = error.message; f.querySelector("button[type=submit]").disabled = false; await reload(); return; }
         await reload();
@@ -993,17 +1035,19 @@
       const it = lineItems[+b.dataset.lnEdit], w = it.row || it.plan, li = b.closest(".ln-w"), box = li.querySelector(".ln-ed");
       const own = !!it.row && sourceOf(w.word, it.row) === "Your own word" && !(w.level > 0);
       box.hidden = false;
-      box.innerHTML = wordForm({ id: "lnEdF", word: w.word, zh: w.meaning_zh, sen: w.sentence_en, lockWord: !own, go: "Save" });
+      box.innerHTML = wordForm({ id: "lnEdF", word: w.word, zh: w.meaning_zh, sen: w.sentence_en, senZh: w.sentence_zh, beats: w.chunks || beatsFor(w.word), pic: w.picture, lockWord: !own, go: "Save" });
       const f = box.querySelector("form"), err = f.querySelector("[data-err]");
+      if (own) wireBeats(f); else fe(f, "beats").readOnly = true;   // the game's words keep their beats (its beat sounds)
       f.querySelector("[data-cancel]").onclick = () => { box.hidden = true; box.innerHTML = ""; };
       f.onsubmit = async ev => {
         ev.preventDefault(); err.textContent = "";
         const word = own ? asTyped(fe(f, "word").value) : w.word, zh = fe(f, "zh").value.trim(), sen = fe(f, "sen").value.replace(/\s+/g, " ").trim();
         const bad = textIssue(word, zh, sen); if (bad) { err.textContent = bad; return; }
         if (own && W.key(word) !== W.key(w.word) && words.some(x => x.id !== it.row.id && W.key(x.word) === W.key(word))) { err.textContent = "“" + word + "” is already one of his words."; return; }
-        const patch = { meaning_zh: zh, sentence_en: sen };
-        if (sen !== w.sentence_en) patch.sentence_zh = "";
-        if (own && word !== w.word) { patch.word = word; const pr = poolRow(word); patch.chunks = pr && W.key(String(pr[1]).replace(/-/g, "")) === W.key(word) ? pr[1] : word; }
+        const xa = await cardExtras(f, word); if (xa.err) { err.textContent = xa.err; return; }
+        const patch = Object.assign({ meaning_zh: zh, sentence_en: sen, sentence_zh: xa.senZh || (sen === w.sentence_en ? (w.sentence_zh || "") : "") }, xa.picture ? { picture: xa.picture } : {});
+        if (own) patch.chunks = xa.beats;
+        if (own && word !== w.word) patch.word = word;   // its beats: the Beats box (checked against the new spelling)
         let r;
         if (it.row) r = await sb.from("words").update(patch).eq("id", it.row.id);
         else if (it.plan.from === "waiting" && it.plan.id) r = await sb.from("words").update(Object.assign(patch, { quest_day: it.d })).eq("id", it.plan.id);
