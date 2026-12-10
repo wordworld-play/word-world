@@ -902,6 +902,7 @@ body[data-hd-open="build"] #w3open:not([data-spot="build"]){opacity:.6;filter:sa
 #palette .bd-sw .bd-paint{width:calc(var(--u)*28);height:calc(var(--u)*28)}
 #palette .bd-item{width:calc(var(--u)*56);height:calc(var(--u)*52);gap:calc(var(--u)*1);align-content:center;border:calc(var(--u)*1.2) solid transparent}
 #palette .bd-item .bd-thing{width:calc(var(--u)*28);height:calc(var(--u)*28)}
+#palette .bd-item .bd-paint{width:calc(var(--u)*26);height:calc(var(--u)*26)}   /* the new shop's packs (More bricks): a brick the size of the things */
 .bd-n{font-size:calc(var(--u)*12.5);font-weight:700;color:var(--ink-2);line-height:1}
 #palette .swatch.on{box-shadow:0 0 0 calc(var(--u)*2.4) var(--ember),0 0 0 calc(var(--u)*6) rgba(232,105,30,.22)}
 #palette .bd-item.on{background:rgba(255,250,238,.7)}
@@ -1078,6 +1079,8 @@ body.b3-on #worldwrap{display:none}
 .b3-n{position:absolute;right:calc(var(--u)*-5);top:calc(var(--u)*-7);min-width:calc(var(--u)*21);height:calc(var(--u)*21);padding:0 calc(var(--u)*5);border-radius:calc(var(--u)*999);background:rgba(40,22,40,.86);border:calc(var(--u)*1) solid var(--glass-line);color:var(--glass-fg);font-size:calc(var(--u)*12.5);font-weight:700;line-height:calc(var(--u)*19);text-align:center;font-variant-numeric:tabular-nums}
 .b3-brick~.b3-brick .b3-n{display:none}
 .b3-brick:first-child .b3-n{display:block}
+/* the new shop's packs (kinds 10 to 14): each its own pool, so each shows its own count */
+.b3-tiles .b3-v2 .b3-n{display:block}
 /* his word figures: the painting on the chip, the word under it */
 .b3-fig{width:calc(var(--u)*76);height:calc(var(--u)*62)}
 .b3-fig .b3-chip{position:relative;width:calc(var(--u)*68);height:calc(var(--u)*54);align-content:start;padding:calc(var(--u)*3) calc(var(--u)*3) 0}
@@ -1111,6 +1114,11 @@ body.b3-on #worldwrap{display:none}
 @media (max-width:700px){.b3bar{max-width:calc(100% - 20px);bottom:calc(var(--u)*10)}.b3-lbl{display:none}}
 /* the Chinese line under a label never drops under calc(var(--u)*12.5) */
 .b3bar .zhx{font-size:calc(var(--u)*12.5)}
+
+/* ---- 79-bonus.css ---- */
+/* The 4 days in a row (part 79-bonus, prefix bn-): one short line on the level's end page, under the diamonds. */
+.lv-end .bn-count{margin:calc(var(--u)*-2) 0 calc(var(--u)*6);font-size:calc(var(--u)*15);font-weight:600;color:var(--ink-2)}
+.lv-end .bn-paid{margin-top:calc(var(--u)*-2)}
 
 /* ---- 80-level.css ---- */
 /* One level: the step pages inside #questBody (a journal page). Owner: level team. Built from the kit; only what the steps still need. */

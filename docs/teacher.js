@@ -53,11 +53,16 @@
   }
   function openDay() { for (let d = 1; d <= maxDay(); d++) if (dayState(d) === "open") return d; return null; }
   const buildObj = () => { const b = student.build; if (Array.isArray(b)) return { cells: b, bought: { brick: b.length } }; return { cells: b && Array.isArray(b.cells) ? b.cells : [], cells3: b && Array.isArray(b.cells3) ? b.cells3 : [], bought: b && b.bought ? b.bought : {} }; };
-  const PRICES = { brick: 1, door: 3, window: 2, flower: 2, tree: 4, torch: 3, flag: 5, fence: 2, roof: 3, steps: 3, lantern: 3, chest: 4, bed: 4, table: 3, well: 5, bridge: 4, signpost: 2, trophy: 4, banner: 5, fountain: 6, windmill: 7, orbitstatue: 8 }   // the last five: the prizes after each island test (20-build-data.js PRIZES);
+  // x100 on 10 December (the game's 00-core.js and 20-build-data.js); the new shop's five packs and eight things last (Preview)
+  const PRICES = { brick: 100, door: 300, window: 200, flower: 200, tree: 400, torch: 300, flag: 500, fence: 200, roof: 300, steps: 300, lantern: 300, chest: 400, bed: 400, table: 300, well: 500, bridge: 400, signpost: 200, trophy: 400, banner: 500, fountain: 600, windmill: 700, orbitstatue: 800,
+    bk_blue: 100, bk_white: 100, bk_black: 100, bk_gold: 150, bk_glass: 100, lamppost: 400, stairs: 300, cat: 1500, dog: 1500, pond: 2000, boat: 4000, car: 5000, rocket: 10000 }   // trophy to orbitstatue: the prizes after each island test (20-build-data.js PRIZES);
   const diamondsEarned = () => quests.reduce((a, x) => a + (x.diamonds_earned || 0), 0);
-  // The same rule as the game (20-build-data.js spentOn): bought.brick counts bricks, and every started pack of 10 cost 1 diamond.
-  const BRICKS_PER_DIAMOND = 10;
-  const spentOn = (k, n) => k === "brick" ? Math.ceil((n || 0) / BRICKS_PER_DIAMOND) * PRICES.brick : (n || 0) * (PRICES[k] || 0);
+  // The same rule as the game (20-build-data.js spentOn): bought.brick (and a new pack's id) counts bricks, and every started
+  // pack of 10 costs the pack's price.
+  const BRICKS_PER_DIAMOND = 10, PACKS = ["brick", "bk_blue", "bk_white", "bk_black", "bk_gold", "bk_glass"];
+  const spentOn = (k, n) => PACKS.includes(k) ? Math.ceil((n || 0) / BRICKS_PER_DIAMOND) * PRICES[k] : (n || 0) * (PRICES[k] || 0);
+  // the 4 days in a row (the game's 79-bonus.js): a quests row of kind "bonus4" with its day
+  const bonusRows = (from, to) => quests.filter(x => x.kind === "bonus4" && x.bonus_day && x.bonus_day >= from && x.bonus_day <= to);
   const diamondsSpent = () => { const b = buildObj().bought; return Object.keys(b).reduce((a, k) => a + spentOn(k, b[k]), 0); };
   // The picture of his island the game saves when he leaves Build (students.build_picture, a JPEG data URL).
   const islandPic = () => { const p = student && student.build_picture; return typeof p === "string" && p.indexOf("data:image/jpeg") === 0 ? { src: p, at: student.build_picture_at || null } : null; };
@@ -255,6 +260,7 @@
       const sw = new Set(T.schoolA.map(x => W.key(x.word))).size;
       if (sw) L.push("He practised " + many(sw, "word") + " from the school spelling list.");
       if (T.play) L.push("He also had " + many(T.play, "minute") + " of free play.");
+      if (bonusRows(t, t).length) L.push("<b>4 days in a row:</b> he finished a level on 4 days running, and the game paid him 1,000 diamonds.");
       play = '<p class="big">Yes, he played today.</p><ul class="facts">' + L.map(x => "<li>" + x + "</li>").join("") + "</ul>";
     }
 
@@ -311,8 +317,10 @@
   // His island: the newest picture the game saved, and one line to use in the lesson (This week tab).
   function islandCard() {
     const pic = islandPic(), at = pic && pic.at, k = at ? ld(at) : "", b = buildObj();
-    const pocket = '<p class="lead">In his game: ' + many(diamondsEarned(), "diamond") + " earned for his spelling, " + diamondsSpent() + " spent in the shop, " + (diamondsEarned() - diamondsSpent()) + " left. " +
-      many(b.cells.length + (b.cells3 || []).length, "piece") + " placed on his island.</p>";
+    const wk = W.weekStart(W.today()), bon = bonusRows(wk, W.addDays(wk, 6));
+    const pocket = '<p class="lead">In his game: ' + W.num(diamondsEarned()) + (diamondsEarned() === 1 ? " diamond" : " diamonds") + " earned for his spelling, " + W.num(diamondsSpent()) + " spent in the shop, " + W.num(diamondsEarned() - diamondsSpent()) + " left. " +
+      many(b.cells.length + (b.cells3 || []).length, "piece") + " placed on his island.</p>" +
+      (bon.length ? '<p class="lead">4 days in a row: the game paid him 1,000 diamonds on ' + bon.map(x => esc(day3(x.bonus_day))).join(" and on ") + ".</p>" : "");
     if (!pic) return '<section class="box d-island"><div class="bh"><h2>His island</h2></div>' +
       '<p class="lead">A picture of his island shows here after he has built something in the game.</p>' + pocket + "</section>";
     return '<section class="box d-island"><div class="bh"><h2>His island</h2>' + (k ? '<span class="eyebrow">saved ' + esc(rel(k)) + "</span>" : "") + "</div>" +

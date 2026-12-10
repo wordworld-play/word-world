@@ -769,10 +769,11 @@
      square was tapped. Squares are i (along x) and j (along z) of B.GRID; y counts blocks up from a square's first block.
      Heights are a world-wide grid of whole units: the first block of a square tops out at LK.base(i, j). */
   var B = api.build = { active: false, GRID: GRID, n: GRID.n, hmax: LK.HMAX, cap: LK.CAP, onTap: null, hand: null, colors: ["#b5442f", "#c89a62", "#868d99", "#a9ddff", "#7cc04d", "#f1c94b"] };
-  var THING_H = { door: 2, window: 1, torch: 2, flower: 1, tree: 2, flag: 3, fence: 1, roof: 1, steps: 1, lantern: 2, chest: 1, bed: 1, table: 1, well: 2, bridge: 1, signpost: 2, trophy: 1, banner: 3, fountain: 1, windmill: 2, orbitstatue: 2 };
+  var THING_H = { door: 2, window: 1, torch: 2, flower: 1, tree: 2, flag: 3, fence: 1, roof: 1, steps: 1, lantern: 2, chest: 1, bed: 1, table: 1, well: 2, bridge: 1, signpost: 2, trophy: 1, banner: 3, fountain: 1, windmill: 2, orbitstatue: 2,
+    lamppost: 2, stairs: 1, cat: 1, dog: 1, pond: 1, boat: 1, car: 1, rocket: 3 };   /* the last eight: the new shop (10 December, Preview) */
   var ART_THINGS = ["door", "window", "torch", "flower", "flag", "fence", "roof", "steps", "lantern", "chest", "bed", "table", "well", "bridge", "signpost"];
   /* soft things stand on the real ground when placed on bare ground; everything else stands on the height grid */
-  var SOFT = { flower: 1, tree: 1, torch: 1, flag: 1, lantern: 1, fence: 1, signpost: 1 };
+  var SOFT = { flower: 1, tree: 1, torch: 1, flag: 1, lantern: 1, fence: 1, signpost: 1, lamppost: 1, cat: 1, dog: 1, pond: 1, boat: 1, car: 1, rocket: 1 };
   /* how many squares high a kind stands: bricks and word figures 1; things from WW_THINGS (the art team's sizes), else our own */
   B.heightOf = function(kind){
     if(typeof kind === "number" || /^w:/.test(String(kind))){ return 1; }
@@ -820,7 +821,7 @@
   }
   function prism(w, h, len){ var sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.lineTo(-w / 2, 0); var g = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false }); g.translate(0, 0, -len / 2); g.rotateY(Math.PI / 2); return g; }
   function shapeProto(kind){
-    var L = [], g = new THREE.Group(), glowAt = 0, k;
+    var L = [], D = [], g = new THREE.Group(), glowAt = 0, k;   /* D: small details drawn without the ink outline (eyes, a nose) */
     var bx = function(w, h, d){ return new THREE.BoxGeometry(w, h, d); }, cy = function(a, b, h, n){ return new THREE.CylinderGeometry(a, b, h, n || 10); }, sp = function(r){ return new THREE.IcosahedronGeometry(r, 1); }, tor = function(r, t, arc){ return new THREE.TorusGeometry(r, t, 6, 18, arc || Math.PI * 2); };
     var WD = 0x9a6a40, DK = 0x6a4630, ST = 0xa29db0, GD = 0xe2b04a;
     switch(kind){
@@ -881,9 +882,82 @@
         var tg = tor(0.285, 0.022); tg.rotateX(Math.PI / 2); tg.scale(1, 1, 0.92); part(L, tg, 0xe8873a, 0, 0.77);
         part(L, tor(0.12, 0.025), 0xe8873a, 0, 1.055, 0, Math.PI / 2); part(L, cy(0.09, 0.1, 0.03, 14), 0xffb347, 0, 1.07);
         part(L, cy(0.012, 0.012, 0.32, 6), DK, 0.1, 1.2, -0.04, 0, 0, -0.35); part(L, sp(0.035), 0xe8873a, 0.155, 1.36, -0.04); part(L, bx(0.14, 0.07, 0.012), 0xe8873a, 0.23, 1.31, -0.04); break; }
+      /* ---- the new shop (10 December, Preview): the same painted parts, the same colours ---- */
+      case "lamppost":   /* an iron post on a stone foot, a glass lamp with a warm light under a small roof */
+        part(L, bx(0.4, 0.16, 0.4), ST, 0, 0.08); part(L, bx(0.3, 0.08, 0.3), 0xb8b2c4, 0, 0.2); part(L, cy(0.045, 0.06, 1.7, 8), 0x4a4352, 0, 1.08);
+        part(L, bx(0.36, 0.04, 0.36), 0x4a4352, 0, 1.92); part(L, bx(0.28, 0.32, 0.28), 0xffd36a, 0, 2.1); part(L, bx(0.31, 0.04, 0.31), 0x4a4352, 0, 2.27);
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(q){ part(L, bx(0.03, 0.32, 0.03), 0x4a4352, q[0] * 0.14, 2.1, q[1] * 0.14); });
+        part(L, new THREE.ConeGeometry(0.27, 0.18, 4), 0x4a4352, 0, 2.38, 0, 0, Math.PI / 4); part(L, sp(0.04), GD, 0, 2.5);
+        part(L, cy(0.018, 0.018, 0.3, 6), 0x4a4352, 0.16, 1.62, 0, 0, 0, Math.PI / 4); glowAt = 2.1; break;
+      case "stairs":   /* a wooden staircase: four treads rising to the back, a rail with posts on one side */
+        for(k = 0; k < 4; k++){ part(L, bx(0.9, 0.06, 0.25), k % 2 ? WD : 0xa87648, 0, (k + 1) * 0.25 - 0.03, 0.375 - k * 0.25); part(L, bx(0.9, (k + 1) * 0.25 - 0.06, 0.04), DK, 0, ((k + 1) * 0.25 - 0.06) / 2, 0.49 - k * 0.25); }
+        for(k = 0; k < 4; k++){ part(L, bx(0.045, 0.3, 0.045), DK, -0.42, 0.25 * (k + 1) + 0.15, 0.375 - k * 0.25); }   /* one post on each tread, up to the rail */
+        part(L, bx(0.055, 0.055, 1.2), WD, -0.42, 0.92, 0, Math.PI / 4); part(L, sp(0.04), GD, -0.42, 0.5, 0.42); break;
+      case "cat": {   /* a cat sitting: an orange coat, a cream chest, muzzle and paws, pointed ears, its tail curled round to the front */
+        var cb = new THREE.SphereGeometry(0.2, 16, 12); cb.scale(1, 1.15, 1.08); part(L, cb, 0xe9a35a, 0, 0.24, -0.05);
+        var cc = new THREE.SphereGeometry(0.12, 12, 10); cc.scale(1, 1.3, 0.55); part(L, cc, 0xf6e7cf, 0, 0.27, 0.12);
+        [-1, 1].forEach(function(s){ part(L, cy(0.042, 0.048, 0.2, 8), 0xe9a35a, s * 0.075, 0.12, 0.1); var pw = sp(0.052); pw.scale(1, 0.7, 1.2); part(L, pw, 0xf6e7cf, s * 0.075, 0.03, 0.13); });
+        var ch = new THREE.SphereGeometry(0.16, 16, 12); ch.scale(1.18, 0.92, 1); part(L, ch, 0xe9a35a, 0, 0.55, 0.03);
+        [-1, 1].forEach(function(s){ var ck = new THREE.SphereGeometry(0.055, 10, 8); ck.scale(1.1, 0.85, 0.9); part(L, ck, 0xf6e7cf, s * 0.045, 0.505, 0.15);
+          var ear = new THREE.ConeGeometry(0.068, 0.15, 4); ear.rotateY(Math.PI / 4); ear.scale(1, 1, 0.55); part(L, ear, 0xe9a35a, s * 0.105, 0.69, 0.02, 0, 0, -s * 0.32);
+          var ie = new THREE.ConeGeometry(0.04, 0.09, 4); ie.rotateY(Math.PI / 4); ie.scale(1, 1, 0.3); part(D, ie, 0xf2a7a0, s * 0.103, 0.675, 0.045, 0, 0, -s * 0.32);
+          var ey = new THREE.SphereGeometry(0.027, 10, 8); ey.scale(0.8, 1.25, 0.45); part(D, ey, 0x2e2836, s * 0.065, 0.585, 0.168);
+          part(D, sp(0.009), 0xffffff, s * 0.065 + 0.008, 0.597, 0.178);
+          part(D, bx(0.075, 0.006, 0.006), 0x8f5730, s * 0.115, 0.5, 0.15, 0, 0, s * 0.18); });
+        part(D, sp(0.018), 0xd9837a, 0, 0.535, 0.19);
+        [-0.045, 0, 0.045].forEach(function(x){ part(D, bx(0.014, 0.05, 0.008), 0xc4813f, x, 0.66, 0.135, -0.35); });   /* three stripes on the forehead */
+        var tl = new THREE.TorusGeometry(0.2, 0.036, 6, 16, Math.PI); tl.rotateX(Math.PI / 2); tl.rotateY(Math.PI / 2); part(L, tl, 0xe9a35a, 0.02, 0.035, -0.04);
+        part(L, sp(0.04), 0xc4813f, 0.02, 0.04, 0.16); break; }
+      case "dog": {   /* a dog sitting: a warm brown coat, a cream chest and muzzle, floppy dark ears, a red collar with a gold tag */
+        var db = new THREE.SphereGeometry(0.22, 16, 12); db.scale(1, 1.2, 1.12); part(L, db, 0xc99a6a, 0, 0.27, -0.05);
+        var dc = new THREE.SphereGeometry(0.12, 12, 10); dc.scale(1, 1.4, 0.55); part(L, dc, 0xf1e2c8, 0, 0.3, 0.13);
+        [-1, 1].forEach(function(s){ part(L, cy(0.05, 0.05, 0.22, 8), 0xc99a6a, s * 0.09, 0.12, 0.11); var pw = sp(0.06); pw.scale(1, 0.7, 1.2); part(L, pw, 0xf1e2c8, s * 0.09, 0.03, 0.14); });
+        var dh = new THREE.SphereGeometry(0.16, 16, 12); dh.scale(1.05, 0.95, 1); part(L, dh, 0xc99a6a, 0, 0.63, 0.03);
+        var sn = new THREE.SphereGeometry(0.085, 12, 10); sn.scale(1, 0.72, 1.15); part(L, sn, 0xf1e2c8, 0, 0.57, 0.16);
+        part(D, sp(0.032), 0x2e2836, 0, 0.6, 0.25); part(D, bx(0.005, 0.03, 0.005), 0x2e2836, 0, 0.555, 0.255);
+        [-1, 1].forEach(function(s){ var er = new THREE.SphereGeometry(0.075, 10, 8); er.scale(0.55, 1.55, 0.85); part(L, er, 0x7a5236, s * 0.165, 0.6, 0.01, 0, 0, s * 0.28);
+          var ey = new THREE.SphereGeometry(0.026, 10, 8); ey.scale(0.85, 1.15, 0.45); part(D, ey, 0x2e2836, s * 0.062, 0.665, 0.165);
+          part(D, sp(0.009), 0xffffff, s * 0.062 + 0.008, 0.676, 0.175); });
+        var cl = new THREE.TorusGeometry(0.108, 0.022, 6, 18); cl.rotateX(Math.PI / 2 - 0.25); part(L, cl, 0xd0483a, 0, 0.475, 0.035); part(D, sp(0.026), GD, 0, 0.43, 0.15);
+        var dt = cy(0.025, 0.04, 0.24, 6); dt.translate(0, 0.12, 0); dt.rotateX(-0.95); dt.rotateZ(0.5); part(L, dt, 0xc99a6a, 0.08, 0.12, -0.27); break; }
+      case "pond": {   /* a small round pond: a ring of stones, still water, a lily pad with a flower, three reeds */
+        for(k = 0; k < 11; k++){ var pa = k * Math.PI * 2 / 11, rs = new THREE.IcosahedronGeometry(0.1 + 0.025 * (k % 3), 0); rs.scale(1.25, 0.65, 1); part(L, rs, k % 2 ? ST : 0xb8b2c4, Math.cos(pa) * 0.4, 0.06, Math.sin(pa) * 0.4, 0, pa); }
+        part(L, cy(0.36, 0.36, 0.06, 18), 0x6fc3e8, 0, 0.04); part(L, cy(0.2, 0.2, 0.065, 14), 0x8fd0ee, -0.07, 0.042, 0.05);
+        var lp = new THREE.CylinderGeometry(0.1, 0.1, 0.012, 12, 1, false, 0.5, Math.PI * 1.75); part(L, lp, 0x6fae45, 0.12, 0.08, -0.08); part(L, sp(0.035), 0xf58db8, 0.14, 0.1, -0.1);
+        [[-0.3, -0.24, 0.5], [-0.22, -0.32, 0.42], [0.3, -0.26, 0.38]].forEach(function(r){ part(L, cy(0.012, 0.016, r[2], 5), 0x4f7d2e, r[0], r[2] / 2 + 0.04, r[1]); part(L, cy(0.025, 0.025, 0.09, 6), 0x8f5730, r[0], r[2] + 0.02, r[1]); });
+        break; }
+      case "boat": {   /* a small sailing boat: a wooden hull with a pointed bow (to the front) and a red stripe, a mast, two cream sails */
+        var hull = function(sc){ var hs = new THREE.Shape(); hs.moveTo(-0.2 * sc, 0.42 * sc); hs.lineTo(0.2 * sc, 0.42 * sc); hs.quadraticCurveTo(0.25 * sc, 0.05 * sc, 0.2 * sc, -0.12 * sc); hs.quadraticCurveTo(0.12 * sc, -0.36 * sc, 0, -0.47 * sc); hs.quadraticCurveTo(-0.12 * sc, -0.36 * sc, -0.2 * sc, -0.12 * sc); hs.quadraticCurveTo(-0.25 * sc, 0.05 * sc, -0.2 * sc, 0.42 * sc); return hs; };
+        var h1 = new THREE.ExtrudeGeometry(hull(1), { depth: 0.2, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2, curveSegments: 10 }); h1.rotateX(-Math.PI / 2); part(L, h1, 0xa87648, 0, 0.11);
+        var h0 = new THREE.ExtrudeGeometry(hull(0.72), { depth: 0.1, bevelEnabled: false, curveSegments: 10 }); h0.rotateX(-Math.PI / 2); part(L, h0, 0x8f5730, 0, 0.02);
+        var hs2 = new THREE.ExtrudeGeometry(hull(1.03), { depth: 0.045, bevelEnabled: false, curveSegments: 10 }); hs2.rotateX(-Math.PI / 2); part(L, hs2, 0xd0694c, 0, 0.2);
+        var dk = new THREE.ShapeGeometry(hull(0.9), 10); dk.rotateX(-Math.PI / 2); part(L, dk, 0xc89a62, 0, 0.342); part(L, bx(0.36, 0.05, 0.09), DK, 0, 0.36, -0.2);
+        part(L, cy(0.025, 0.03, 1.15, 8), DK, 0, 0.9, 0.02);
+        var sl = new THREE.Shape(); sl.moveTo(0, 0); sl.lineTo(0, 0.86); sl.lineTo(0.42, 0); sl.lineTo(0, 0); var sg = new THREE.ExtrudeGeometry(sl, { depth: 0.015, bevelEnabled: false }); sg.rotateY(Math.PI / 2); part(L, sg, 0xf4ead6, 0, 0.44, 0.0);
+        var s2 = new THREE.Shape(); s2.moveTo(0, 0); s2.lineTo(0, 0.7); s2.lineTo(-0.34, 0); s2.lineTo(0, 0); var sg2 = new THREE.ExtrudeGeometry(s2, { depth: 0.015, bevelEnabled: false }); sg2.rotateY(Math.PI / 2); part(L, sg2, 0xefe2c6, 0, 0.46, 0.04);
+        part(L, bx(0.012, 0.07, 0.14), 0xd0483a, 0, 1.44, 0.08); break; }
+      case "car": {   /* a small rounded car: a blue body, a cream roof, glass windows, four dark wheels with silver hubs */
+        var cbd = bx(0.6, 0.22, 0.9); part(L, cbd, 0x3b6fb6, 0, 0.25); part(L, bx(0.62, 0.05, 0.92), 0x2f5c98, 0, 0.15);
+        part(L, bx(0.5, 0.2, 0.46), 0x3b6fb6, 0, 0.46, -0.06); part(L, bx(0.52, 0.04, 0.48), 0xf3ead8, 0, 0.58, -0.06);
+        part(L, bx(0.44, 0.14, 0.02), 0xbfe3f4, 0, 0.46, 0.175, -0.25); part(L, bx(0.44, 0.13, 0.02), 0xbfe3f4, 0, 0.46, -0.295); part(L, bx(0.02, 0.13, 0.36), 0xbfe3f4, -0.252, 0.46, -0.06); part(L, bx(0.02, 0.13, 0.36), 0xbfe3f4, 0.252, 0.46, -0.06);
+        [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(function(q){ part(L, cy(0.11, 0.11, 0.08, 14), 0x2e2836, q[0] * 0.29, 0.11, q[1] * 0.27, 0, 0, Math.PI / 2); part(L, cy(0.05, 0.05, 0.085, 10), 0xd9d4de, q[0] * 0.295, 0.11, q[1] * 0.27, 0, 0, Math.PI / 2); });
+        part(L, sp(0.04), 0xfff0a0, -0.19, 0.28, 0.45); part(L, sp(0.04), 0xfff0a0, 0.19, 0.28, 0.45); part(L, bx(0.5, 0.05, 0.03), 0xd9d4de, 0, 0.18, 0.46); part(L, bx(0.5, 0.05, 0.03), 0xd9d4de, 0, 0.18, -0.46);
+        part(L, bx(0.08, 0.04, 0.03), 0xd0483a, -0.2, 0.3, -0.455); part(L, bx(0.08, 0.04, 0.03), 0xd0483a, 0.2, 0.3, -0.455); break; }
+      case "rocket": {   /* a rocket on its launch pad: a cream body, a red nose and fins, a round window, a small flame */
+        part(L, cy(0.44, 0.48, 0.12, 8), ST, 0, 0.06, 0, 0, Math.PI / 8); part(L, cy(0.36, 0.36, 0.03, 8), 0xb8b2c4, 0, 0.135, 0, 0, Math.PI / 8);
+        var pts = [[0.0, 0.4], [0.2, 0.42], [0.27, 0.8], [0.28, 1.4], [0.25, 1.9], [0.17, 2.3], [0.0, 2.55]].map(function(p){ return new THREE.Vector2(p[0], p[1]); });
+        var rb = new THREE.LatheGeometry(pts.slice(0, 6).concat([new THREE.Vector2(0, 2.3)]), 16); part(L, rb, 0xf4ead6);
+        var nz = new THREE.LatheGeometry([new THREE.Vector2(0.17, 2.28), new THREE.Vector2(0.12, 2.42), new THREE.Vector2(0.05, 2.52), new THREE.Vector2(0, 2.56)], 16); part(L, nz, 0xd0483a);
+        part(L, tor(0.272, 0.025), 0xd0483a, 0, 1.4, 0, Math.PI / 2); part(L, tor(0.255, 0.022), 0xd0483a, 0, 1.92, 0, Math.PI / 2);
+        part(L, cy(0.1, 0.1, 0.03, 16), 0x9fd6f6, 0, 1.62, 0.268, Math.PI / 2); part(L, tor(0.1, 0.022), 0xb8b2c4, 0, 1.62, 0.272);
+        for(k = 0; k < 3; k++){ var fa = k * Math.PI * 2 / 3 + Math.PI / 6, fs = new THREE.Shape(); fs.moveTo(0, 0); fs.lineTo(0.24, -0.1); fs.lineTo(0.26, 0.26); fs.lineTo(0, 0.6); fs.lineTo(0, 0);
+          var fg = new THREE.ExtrudeGeometry(fs, { depth: 0.03, bevelEnabled: false }); fg.translate(0.22, 0.5, -0.015); fg.rotateY(fa); part(L, fg, 0xd0483a); }
+        part(L, cy(0.13, 0.17, 0.16, 12), 0x6a6474, 0, 0.36); part(L, new THREE.ConeGeometry(0.11, 0.22, 10), 0xffa236, 0, 0.2, 0, Math.PI); part(L, new THREE.ConeGeometry(0.06, 0.14, 8), 0xfff0a0, 0, 0.23, 0, Math.PI);
+        glowAt = 0.24; break; }
       default: part(L, bx(0.6, 0.6, 0.6), WD, 0, 0.3);
     }
     var geo = merged(L), m = new THREE.Mesh(geo, shapeMat), eg = geo.clone(); m.castShadow = true; m.receiveShadow = true; g.add(m);
+    if(D.length){ var dm = new THREE.Mesh(merged(D), shapeMat); dm.receiveShadow = true; g.add(dm); }
     smoothNormals(eg); var e = new THREE.Mesh(eg, outlineMat(0.02)); e.userData.edge = true; g.add(e);
     if(glowAt){ var gl = glow(0xffa64a, 1.2, 0.65); gl.position.y = glowAt; gl.userData.edge = true; g.add(gl); }
     return g;
@@ -975,16 +1049,36 @@
     for(i = 0; i < 230; i++){ x = q() * 270 - 7; y = q() * 200 - 40; g.strokeStyle = q() > 0.55 ? "rgba(250,226,150," + (0.3 + q() * 0.4) + ")" : "rgba(150,104,40," + (0.2 + q() * 0.35) + ")"; g.lineWidth = 1.5 + q() * 3;
       g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (q() - 0.5) * 16, y + 40, x + (q() - 0.5) * 22, y + 70 + q() * 60); g.stroke(); }
   });
-  /* kinds 0 to 5: his six painted colours on the brushed texture; 6 wood, 7 stone, 8 glass, 9 straw */
+  /* the new shop (10 December, Preview): gold, a warm metal paint with soft shine; and a clear glass block, nearly colourless
+     with a white frame (the older glass, kind 8, is pale sky blue) */
+  var goldTex = paintCanvas("#ecc85e", function(g){
+    var q = rng(61), i, x, y;
+    for(i = 0; i < 22; i++){ g.strokeStyle = q() > 0.4 ? "rgba(255,246,206," + (0.22 + q() * 0.28) + ")" : "rgba(168,118,36," + (0.08 + q() * 0.12) + ")"; g.lineWidth = 8 + q() * 18;
+      y = q() * 256; x = q() * 180 - 30; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 50 + q() * 40, y + (q() - 0.5) * 20, x + 100 + q() * 90, y + (q() - 0.5) * 16); g.stroke(); }
+    g.strokeStyle = "rgba(255,250,225,0.85)"; g.lineWidth = 10; g.beginPath(); g.moveTo(40, 92); g.quadraticCurveTo(70, 48, 118, 36); g.stroke();
+    g.lineWidth = 5; g.beginPath(); g.moveTo(170, 214); g.lineTo(214, 170); g.stroke();
+  });
+  var clearTex = paintCanvas("#e6f5f8", function(g){
+    g.strokeStyle = "rgba(255,255,255,1)"; g.lineWidth = 34; g.strokeRect(17, 17, 222, 222);
+    g.strokeStyle = "rgba(96,150,172,0.75)"; g.lineWidth = 4; g.strokeRect(36, 36, 184, 184);
+    g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 14; g.beginPath(); g.moveTo(60, 170); g.lineTo(150, 80); g.stroke();
+    g.lineWidth = 6; g.beginPath(); g.moveTo(100, 196); g.lineTo(184, 112); g.stroke();
+  });
+  /* kinds 0 to 5: his six painted colours on the brushed texture; 6 wood, 7 stone, 8 glass, 9 straw; the new shop: 10 blue,
+     11 white, 12 black (painted, look 0), 13 gold (look 5), 14 clear glass (look 6) */
   var LOOKS = [
     { mat: toon({ map: brickTex }, 0.3) },
     { mat: toon({ map: woodBlockTex }, 0.3), tint: "#ffffff" },
     { mat: toon({ map: stoneTex }, 0.3), tint: "#f2eee4" },
     { mat: toon({ map: glassTex, transparent: true, opacity: 0.5, depthWrite: false }, 0.5), tint: "#ffffff", glass: true },
-    { mat: toon({ map: strawTex }, 0.3), tint: "#ffffff" }
+    { mat: toon({ map: strawTex }, 0.3), tint: "#ffffff" },
+    { mat: toon({ map: goldTex }, 0.55), tint: "#ffffff" },
+    { mat: toon({ map: clearTex, transparent: true, opacity: 0.55, depthWrite: false }, 0.5), tint: "#ffffff", glass: true }
   ];
-  B.lookColor = function(k){ return k === 6 ? "#a7713f" : k === 7 ? "#a39dac" : k === 8 ? "#bfe3f4" : k === 9 ? "#d8b25a" : (B.colors[k] || B.colors[0]); };
-  function lookOf(k){ return (k >= 6 && k <= 9) ? k - 5 : 0; }
+  var XCOL = { 10: "#3d6cc4", 11: "#f3efe7", 12: "#3a3640" };   /* the new painted colours (20-build-data.js BRICKS_V2) */
+  B.lookColor = function(k){ return k === 6 ? "#a7713f" : k === 7 ? "#a39dac" : k === 8 ? "#bfe3f4" : k === 9 ? "#d8b25a" : k === 13 ? "#ecc85e" : k === 14 ? "#e6f5f8" : (XCOL[k] || B.colors[k] || B.colors[0]); };
+  function lookOf(k){ return (k >= 6 && k <= 9) ? k - 5 : k === 13 ? 5 : k === 14 ? 6 : 0; }
+  var NL = LOOKS.length;
   var edgeLook = { mat: outlineMat(0.022), edge: true }, brickLooks = LOOKS.concat([edgeLook]);
   /* an instanced mesh grows when it needs more room (doubling), so a small island costs little */
   function lookMesh(L, need){
@@ -1067,7 +1161,7 @@
   var M4 = new THREE.Matrix4(), V3 = new THREE.Vector3(), Q4 = new THREE.Quaternion(), ONE = new THREE.Vector3(1, 1, 1), TINT = new THREE.Color();
   function hash3(i, j, y){ var h = Math.sin(i * 12.9898 + j * 78.233 + y * 37.719) * 43758.5453; return h - Math.floor(h); }
   function buildRedraw(){
-    var cells = shown3.cells, info = shown3.info, cols = B.colors, i, L, n = [0, 0, 0, 0, 0], ne = 0, list = [[], [], [], [], []], foot = [];
+    var cells = shown3.cells, info = shown3.info, cols = B.colors, i, L, n = LOOKS.map(function(){ return 0; }), ne = 0, list = LOOKS.map(function(){ return []; }), foot = [];
     while(thingGroup.children.length){ thingGroup.remove(thingGroup.children[0]); }
     tops = {};
     cells.forEach(function(c, idx){
@@ -1081,18 +1175,18 @@
       thingGroup.add(o);
     });
     var total = 0; foot.forEach(function(f){ f.n = LK.footing(f[0], f[1]); }); 
-    for(i = 0; i < 5; i++){ var need = list[i].length; foot.forEach(function(f){ if(f[2] === i){ need += f.n; } }); lookMesh(LOOKS[i], need); total += need; }
+    for(i = 0; i < NL; i++){ var need = list[i].length; foot.forEach(function(f){ if(f[2] === i){ need += f.n; } }); lookMesh(LOOKS[i], need); total += need; }
     var edge = lookMesh(edgeLook, total);
     function put(Li, x, y, z, i0, j0, yy, k, idx){
       var Lk = LOOKS[Li], m = Lk.mesh, s = n[Li]++;
       V3.set(x, y + 0.5, z); M4.compose(V3, Q4.identity(), ONE); m.setMatrixAt(s, M4); edge.setMatrixAt(ne++, M4);
       var v = 0.93 + 0.1 * hash3(i0, j0, yy);
-      TINT.copy(Li === 0 ? C(cols[k] || cols[0]) : C(Lk.tint)).multiplyScalar(v); m.setColorAt(s, TINT);
+      TINT.copy(Li === 0 ? C(XCOL[k] || cols[k] || cols[0]) : C(Lk.tint)).multiplyScalar(v); m.setColorAt(s, TINT);
       Lk.idx[s] = idx; Lk.sq = Lk.sq || []; Lk.sq[s] = [i0, j0];
     }
-    for(i = 0; i < 5; i++){ list[i].forEach(function(e){ var c = e[0]; put(i, sqX(c[0]), gridY(c[0], c[1]) + c[2], sqZ(c[1]), c[0], c[1], c[2], c[3], e[1]); }); }
+    for(i = 0; i < NL; i++){ list[i].forEach(function(e){ var c = e[0]; put(i, sqX(c[0]), gridY(c[0], c[1]) + c[2], sqZ(c[1]), c[0], c[1], c[2], c[3], e[1]); }); }
     foot.forEach(function(f){ var d; for(d = 1; d <= f.n; d++){ put(f[2], sqX(f[0]), gridY(f[0], f[1]) - d, sqZ(f[1]), f[0], f[1], -d, typeof f[3] === "number" ? f[3] : 2, -1); } });
-    brickLooks.forEach(function(Lk, q){ var m = Lk.mesh; m.count = q < 5 ? n[q] : ne; m.instanceMatrix.needsUpdate = true; if(m.instanceColor){ m.instanceColor.needsUpdate = true; } });
+    brickLooks.forEach(function(Lk, q){ var m = Lk.mesh; m.count = q < NL ? n[q] : ne; m.instanceMatrix.needsUpdate = true; if(m.instanceColor){ m.instanceColor.needsUpdate = true; } });
     buildSolid();   /* he walks on and round what stands on the island */
     B.drawn = { bricks: n.reduce(function(a, b){ return a + b; }, 0), things: thingGroup.children.length };
   }
@@ -1231,7 +1325,7 @@
         (solid[key] || (solid[key] = [])).push(e); solidN++; return;
       }
       else if(typeof k === "number"){ st = t; }
-      else if(k === "steps"){ st = "steps"; }
+      else if(k === "steps" || k === "stairs"){ st = "steps"; }   /* the new shop's stairs: a ramp, as the steps */
       else if(STAND[k] !== undefined){ st = y0 + STAND[k]; t = st; }
       e = { b: b, t: t, st: st, y0: y0, rot: (c[4] || 0) * Math.PI / 2, i: c[0], j: c[1], idx: c[2] + 1 };
       (solid[key] || (solid[key] = [])).push(e); solidN++;
@@ -1317,7 +1411,7 @@
       h = hits[i]; if(h.object.userData.edge || h.object.isSprite){ continue; }
       isB = LOOKS.some(function(Lk){ return Lk.mesh === h.object; });
       c = isB ? null : shown3.cells[h.object.userData.idx];
-      if(isB ? !(h.face && h.face.normal.y > 0.6) : !(c && (c[3] === "roof" || c[3] === "steps" || c[3] === "bridge"))){ return null; }
+      if(isB ? !(h.face && h.face.normal.y > 0.6) : !(c && (c[3] === "roof" || c[3] === "steps" || c[3] === "stairs" || c[3] === "bridge"))){ return null; }
       return { x: Math.floor(h.point.x - GRID.x0) + GRID.x0 + 0.5, z: Math.floor(h.point.z - GRID.z0 + (isB ? 0 : 0)) + GRID.z0 + 0.5 };
     }
     return null;

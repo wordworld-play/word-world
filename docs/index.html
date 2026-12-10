@@ -11,27 +11,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Word World">
 <meta name="theme-color" content="#2a1b2c">
-<link rel="stylesheet" href="fonts.css?v=202612030208">
-<link rel="stylesheet" href="ui.css?v=202612030208">
+<link rel="stylesheet" href="fonts.css?v=202612101428">
+<link rel="stylesheet" href="ui.css?v=202612101428">
 <!-- Backend. On claude.ai these two files stand in for the database (progress stays in this browser).
      On the real site, load supabase-js and config.js here instead. -->
-<script src="bank.js?v=202612030208"></script>
-<script src="probes.js?v=202612030208"></script>
-<script src="rude.js?v=202612030208"></script>
-<script src="vendor/supabase.js?v=202612030208"></script>
-<script src="config.js?v=202612030208"></script>
-<script src="common.js?v=202612030208"></script>
-<script src="zh.js?v=202612030208"></script>
-<script src="audio.js?v=202612030208"></script>
-<script src="patterns.js?v=202612030208"></script>
-<script src="pool.js?v=202612030208"></script>
-<script src="first.js?v=202612030208"></script>
-<script src="picker.js?v=202612030208"></script>
-<script src="img/words/pics.js?v=202612030208"></script>
-<script src="img/school/pics.js?v=202612030208"></script>
-<script src="story.js?v=202612030208"></script>
-<script src="pairs.js?v=202612030208"></script>
-<script src="voice.js?v=202612030208"></script>
+<script src="bank.js?v=202612101428"></script>
+<script src="probes.js?v=202612101428"></script>
+<script src="rude.js?v=202612101428"></script>
+<script src="vendor/supabase.js?v=202612101428"></script>
+<script src="config.js?v=202612101428"></script>
+<script src="common.js?v=202612101428"></script>
+<script src="zh.js?v=202612101428"></script>
+<script src="audio.js?v=202612101428"></script>
+<script src="patterns.js?v=202612101428"></script>
+<script src="pool.js?v=202612101428"></script>
+<script src="first.js?v=202612101428"></script>
+<script src="picker.js?v=202612101428"></script>
+<script src="img/words/pics.js?v=202612101428"></script>
+<script src="img/school/pics.js?v=202612101428"></script>
+<script src="story.js?v=202612101428"></script>
+<script src="pairs.js?v=202612101428"></script>
+<script src="voice.js?v=202612101428"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -141,17 +141,17 @@
   <div id="full" class="modal full" hidden><div class="journal"><div class="cover"></div><article class="page paper modal-card"><button type="button" class="pgclose" id="fullClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div id="fullBody"></div></article></div></div>
 </div>
 
-<script src="vendor/three.min.js?v=202612030208"></script>
-<script src="vendor/GLTFLoader.js?v=202612030208"></script>
-<script src="models/hero.js?v=202612030208"></script>
-<script src="models/heroidle.js?v=202612030208"></script>
-<script src="models/tower.js?v=202612030208"></script>
-<script src="models/pod.js?v=202612030208"></script>
-<script src="models/tree.js?v=202612030208"></script>
-<script src="models/watchfire.js?v=202612030208"></script><!-- night watch (raid team): the watch-fire he owns -->
-<script src="world3d.js?v=202612030208"></script>
-<script src="orbit3d.js?v=202612030208"></script>
-<script src="raid3d.js?v=202612030208"></script><!-- night watch (raid team): the island test as a watch at the gate -->
+<script src="vendor/three.min.js?v=202612101428"></script>
+<script src="vendor/GLTFLoader.js?v=202612101428"></script>
+<script src="models/hero.js?v=202612101428"></script>
+<script src="models/heroidle.js?v=202612101428"></script>
+<script src="models/tower.js?v=202612101428"></script>
+<script src="models/pod.js?v=202612101428"></script>
+<script src="models/tree.js?v=202612101428"></script>
+<script src="models/watchfire.js?v=202612101428"></script><!-- night watch (raid team): the watch-fire he owns -->
+<script src="world3d.js?v=202612101428"></script>
+<script src="orbit3d.js?v=202612101428"></script>
+<script src="raid3d.js?v=202612101428"></script><!-- night watch (raid team): the island test as a watch at the gate -->
 <script>
 (function () {
   const W = window.WT, $ = id => document.getElementById(id);
@@ -303,7 +303,9 @@
     return n;
   }
   // Diamonds are earned by finishing levels and spent in the shop. The balance is worked out, never stored, so it cannot drift.
-  const PRICES = { brick: 1, door: 3, window: 2, flower: 2, tree: 4, torch: 3, flag: 5 };
+  // Every amount is 100 times what it was before 10 December (the tutor's choice "A"): deploy/diamonds-100.sql multiplied the
+  // stored earnings once (students.diamond_scale = 100); prices live here, so what was spent follows. brick: a pack of 10.
+  const PRICES = { brick: 100, door: 300, window: 200, flower: 200, tree: 400, torch: 300, flag: 500 };
   const ITEMS = [{ id: "door", emoji: "🚪", name: "Door" }, { id: "window", emoji: "🪟", name: "Window" }, { id: "flower", emoji: "🌷", name: "Flower" }, { id: "tree", emoji: "🌳", name: "Tree" }, { id: "torch", emoji: "🔥", name: "Torch" }, { id: "flag", emoji: "🚩", name: "Flag" }];
   const ITEM_COL = { door: "#5c3a1e", window: "#a9ddff", flower: "#ff7ab6", tree: "#2f8f3a", torch: "#ff9b2f", flag: "#e04a3a" };
   const diamondsEarned = () => quests.reduce((a, s) => a + (s.diamonds_earned || 0), 0);
@@ -2002,13 +2004,44 @@
   const GC = 14, GR = 10; // grid columns and rows
   const COLORS = ["#b5442f", "#c89a62", "#868d99", "#a9ddff", "#7cc04d", "#f1c94b"]; // brick, wood, stone, glass, leaf, gold
   const COLOR_NAMES = ["Red", "Sand", "Grey", "Sky blue", "Green", "Yellow"];   // painted colours only: Wood, Stone and Glass are materials now
-  // ---- bricks: one pool. A pack of 10 costs 1 diamond. A brick is placed in a painted colour (kinds 0 to 5) or, once its
-  // stage is open, in a material (6 to 9). Materials are not bought: they open as "Words I can spell now" grows. ----
-  const BRICKS_PER_DIAMOND = 10;
+  // ---- bricks: one pool. A pack of 10 costs 100 diamonds (1 before 10 December). A brick is placed in a painted colour (kinds
+  // 0 to 5) or, once its stage is open, in a material (6 to 9). Materials are not bought: they open as "Words I can spell now" grows.
+  // The new shop (10 December, Preview: shopV2 below) adds five packs with a pool each: kinds 10 to 14 (BRICKS_V2). ----
+  const BRICKS_PER_DIAMOND = 10;   // the name is older than the prices: it is the number of bricks in one pack
   const MATERIALS = [{ id: 6, key: "wood", name: "Wood", zh: "木头", at: 2 }, { id: 7, key: "stone", name: "Stone", zh: "石头", at: 7 }, { id: 8, key: "glass", name: "Glass", zh: "玻璃", at: 14 }, { id: 9, key: "straw", name: "Straw", zh: "稻草", at: 23 }];
-  // Diamonds spent on one kind. bought.brick counts BRICKS; every started pack of 10 cost 1 diamond (old saves may hold a count
-  // bought at the old price of 1 a brick: rounding up keeps every brick and every number whole). Core's diamondsSpent() calls this.
-  const spentOn = (k, n) => k === "brick" ? Math.ceil((n || 0) / BRICKS_PER_DIAMOND) * PRICES.brick : (n || 0) * (PRICES[k] || 0);
+  // ---- the new shop (the tutor, 10 December; Preview): shown only to the test account, or to a student whose shop_v2 is on
+  // (deploy/diamonds-100.sql; the lead sets his once she approves). Five packs of 10 (each its own pool of bricks, kinds 10
+  // to 14) and eight things. Prices: see the table in reports (about a week of playing for the rocket). ----
+  const BRICKS_V2 = [
+    { kind: 10, id: "bk_blue", name: "Blue bricks", one: "Blue", zh: "蓝砖", col: "#3d6cc4", price: 100 },
+    { kind: 11, id: "bk_white", name: "White bricks", one: "White", zh: "白砖", col: "#f3efe7", price: 100 },
+    { kind: 12, id: "bk_black", name: "Black bricks", one: "Black", zh: "黑砖", col: "#3a3640", price: 100 },
+    { kind: 13, id: "bk_gold", name: "Gold bricks", one: "Gold", zh: "金砖", col: "#ecc85e", price: 150 },
+    { kind: 14, id: "bk_glass", name: "Glass blocks", one: "Glass block", zh: "玻璃块", col: "#e4f3f8", price: 100 },
+  ];
+  const THINGS_V2 = [
+    { id: "lamppost", name: "Lamp post", zh: "路灯", price: 400, col: "#ffd36a" },
+    { id: "stairs", name: "Stairs", zh: "楼梯", price: 300, col: "#b07a4a" },
+    { id: "cat", name: "Cat", zh: "小猫", price: 1500, col: "#e9a35a" },
+    { id: "dog", name: "Dog", zh: "小狗", price: 1500, col: "#c99a6a" },
+    { id: "pond", name: "Pond", zh: "池塘", price: 2000, col: "#6fc3e8" },
+    { id: "boat", name: "Boat", zh: "小船", price: 4000, col: "#c0573a" },
+    { id: "car", name: "Car", zh: "小汽车", price: 5000, col: "#3b6fb6" },
+    { id: "rocket", name: "Rocket", zh: "火箭", price: 10000, col: "#e8e2d8" },
+  ];
+  const V2_IDS = BRICKS_V2.map(b => b.id).concat(THINGS_V2.map(t => t.id));
+  const isV2 = k => V2_IDS.includes(k);
+  const shopV2 = () => !!(typeof student !== "undefined" && student && (student.is_test === true || student.shop_v2 === true));
+  const brickV2 = kind => BRICKS_V2.find(b => b.kind === kind) || null;
+  // the pool a placed piece comes from: "brick" for kinds 0 to 9, the pack's id for 10 to 14, the thing's own id otherwise
+  const kindPool = kind => typeof kind === "number" ? (brickV2(kind) ? brickV2(kind).id : "brick") : kind;
+  const isPack = k => k === "brick" || BRICKS_V2.some(b => b.id === k);
+  const brickCol = kind => COLORS[kind] || (brickV2(kind) || {}).col || COLORS[0];
+  const brickName = kind => COLOR_NAMES[kind] || (brickV2(kind) || {}).one || "Brick";
+  // Diamonds spent on one kind. bought.brick (and a pack's id) counts BRICKS; every started pack of 10 costs the pack's price
+  // (old saves may hold a count bought at the old price of 1 a brick: rounding up keeps every brick and every number whole).
+  // Core's diamondsSpent() calls this.
+  const spentOn = (k, n) => isPack(k) ? Math.ceil((n || 0) / BRICKS_PER_DIAMOND) * (PRICES[k] || 0) : (n || 0) * (PRICES[k] || 0);
   // student.build = { cells: [[col, row, kind]], bought: { brick: n, door: n, ... }, cells3: [[x, z, y, kind, turn]] }
   // kind is a colour index for a brick, an item id, or "w:<word id>" for a word figure (3D only). cells is the flat plot
   // (the game without 3D), cells3 the building ground in the 3D outpost; the two are separate builds from the same purchases.
@@ -2027,31 +2060,36 @@
     { at: 28, goods: ["well", "bridge", "signpost"] },
   ];
   // The things added in phase 2: names, prices and the flat plot's colours go into core's tables (the old ones stay as they are).
-  [["fence", "Fence", 2, "#c89a62"], ["roof", "Roof", 3, "#c0573a"], ["steps", "Steps", 3, "#a9a3ad"], ["lantern", "Lantern", 3, "#ffd36a"],
-   ["chest", "Chest", 4, "#a8693a"], ["bed", "Bed", 4, "#6f9fd8"], ["table", "Table", 3, "#c89a62"], ["well", "Well", 5, "#9a96a6"],
-   ["bridge", "Bridge", 4, "#b07a4a"], ["signpost", "Signpost", 2, "#d9a35f"]].forEach(([id, name, price, col]) => {
+  [["fence", "Fence", 200, "#c89a62"], ["roof", "Roof", 300, "#c0573a"], ["steps", "Steps", 300, "#a9a3ad"], ["lantern", "Lantern", 300, "#ffd36a"],
+   ["chest", "Chest", 400, "#a8693a"], ["bed", "Bed", 400, "#6f9fd8"], ["table", "Table", 300, "#c89a62"], ["well", "Well", 500, "#9a96a6"],
+   ["bridge", "Bridge", 400, "#b07a4a"], ["signpost", "Signpost", 200, "#d9a35f"]].forEach(([id, name, price, col]) => {
     if (!ITEMS.some(x => x.id === id)) ITEMS.push({ id, name });
     PRICES[id] = price; ITEM_COL[id] = col;
   });
   // night watch (raid team): the watch-fire is owned, never sold (no price, in no shop stage); one per island test watched
   if (!ITEMS.some(x => x.id === "watchfire")) ITEMS.push({ id: "watchfire", name: "Watch-fire" }); ITEM_COL.watchfire = "#ff9b2f";
+  // the new shop's prices are always known (a balance never changes with the switch); its things join the list of things
+  BRICKS_V2.forEach(b => { PRICES[b.id] = b.price; });
+  THINGS_V2.forEach(t => { PRICES[t.id] = t.price; ITEM_COL[t.id] = t.col; if (!ITEMS.some(x => x.id === t.id)) ITEMS.push({ id: t.id, name: t.name }); });
+  if (ZH) ZH.add(Object.assign({ "More bricks": "更多砖块", "More things": "更多物品", "Blue": "蓝色", "White": "白色", "Black": "黑色", "Gold": "金色", "Glass block": "玻璃块" },
+    ...BRICKS_V2.concat(THINGS_V2).map(x => ({ [x.name]: x.zh }))));
   // ---- prizes (the tutor, 23 November): every finished game with the monster (the island tests of levels 10, 20, 30, 40
   // and 50) opens one more thing in the shop, in this order. They hang in the shop from the start, shut, and open one by one;
   // then he buys them with diamonds like any other thing. Opened by the number of island tests finished: nothing is stored.
-  // PRIZES_ON = false takes the five out completely (a finished island test then gives only its five diamonds: 86-raid.js).
+  // PRIZES_ON = false takes the five out completely (a finished island test then gives only its 500 diamonds: 86-raid.js).
   // Their 3D shapes are in site/world3d.js (shapeProto), their drawings below (BD_ART).
   const PRIZES_ON = window.WW_PRIZES !== false;   // the real website's config.js can hold them back (window.WW_PRIZES = false) until the tutor has seen them
   const PRIZES = [
-    { id: "trophy", name: "Watch trophy", zh: "守夜奖杯", price: 4, col: "#e2b04a" },
-    { id: "banner", name: "Hero banner", zh: "英雄旗帜", price: 5, col: "#3b6fb6" },
-    { id: "fountain", name: "Fountain", zh: "喷泉", price: 6, col: "#6fc3e8" },
-    { id: "windmill", name: "Windmill", zh: "风车", price: 7, col: "#e9d2a6" },
-    { id: "orbitstatue", name: "Orbit statue", zh: "Orbit 雕像", price: 8, col: "#e8873a" },
+    { id: "trophy", name: "Watch trophy", zh: "守夜奖杯", price: 400, col: "#e2b04a" },
+    { id: "banner", name: "Hero banner", zh: "英雄旗帜", price: 500, col: "#3b6fb6" },
+    { id: "fountain", name: "Fountain", zh: "喷泉", price: 600, col: "#6fc3e8" },
+    { id: "windmill", name: "Windmill", zh: "风车", price: 700, col: "#e9d2a6" },
+    { id: "orbitstatue", name: "Orbit statue", zh: "Orbit 雕像", price: 800, col: "#e8873a" },
   ];
   // the prices stay known even when the prizes are off, so a balance never changes with the switch
   PRIZES.forEach(p => { PRICES[p.id] = p.price; if (PRIZES_ON) { if (!ITEMS.some(x => x.id === p.id)) ITEMS.push({ id: p.id, name: p.name }); ITEM_COL[p.id] = p.col; } });
   const isPrize = k => PRIZES_ON && PRIZES.some(p => p.id === k);
-  // island tests finished (each level once; the five diamonds' rows have a kind and no level)
+  // island tests finished (each level once; the 500 diamonds' rows have a kind and no level)
   function testsDoneBut(day) { const d = {}; quests.forEach(x => { if (x.completed && x.quest_day && x.quest_day !== day && !x.kind && isTest(x.quest_day)) d[x.quest_day] = 1; }); return Object.keys(d).length; }
   const prizesOpen = () => (PRIZES_ON ? Math.min(PRIZES.length, testsDoneBut(0)) : 0);
   const prizeOpen = k => { const i = PRIZES_ON ? PRIZES.findIndex(p => p.id === k) : -1; return i >= 0 && i < prizesOpen(); };
@@ -2063,23 +2101,24 @@
   ]);
   const shopStageOf = k => SHOP_STAGES.find(s => s.goods.includes(k)) || SHOP_STAGES[0];
   const canSpell = () => (typeof spellCounts === "function" ? spellCounts().can : 0);
-  const isOpenGood = k => k !== "watchfire" && (isPrize(k) ? prizeOpen(k) : !PRIZES.some(p => p.id === k) && canSpell() >= shopStageOf(k).at);   // night watch: the watch-fire is never in the shop
+  const isOpenGood = k => k !== "watchfire" && (isV2(k) ? shopV2() : isPrize(k) ? prizeOpen(k) : !PRIZES.some(p => p.id === k) && canSpell() >= shopStageOf(k).at);   // night watch: the watch-fire is never in the shop; the new shop: its gate only
   const materialOf = kind => MATERIALS.find(m => m.id === kind) || null;
-  // true for the six painted colours; a material (6 to 9) once "Words I can spell now" reaches its stage
-  const materialOpen = kind => kind >= 0 && kind <= 5 && kind === Math.floor(kind) ? true : !!materialOf(kind) && canSpell() >= materialOf(kind).at;
+  // true for the six painted colours and the new shop's packs (10 to 14: bought, each its own pool); a material (6 to 9) once
+  // "Words I can spell now" reaches its stage
+  const materialOpen = kind => (kind >= 0 && kind <= 5 && kind === Math.floor(kind)) || !!brickV2(kind) ? true : !!materialOf(kind) && canSpell() >= materialOf(kind).at;
   const buildCells = () => buildObj().cells;
   const isBrick = k => typeof k === "number";
   const bought = k => buildObj().bought[k] || 0;
-  const placedOf = k => buildCells().filter(c => k === "brick" ? isBrick(c[2]) : c[2] === k).length;
+  const placedOf = k => buildCells().filter(c => kindPool(c[2]) === k).length;
   const leftOf = k => bought(k) - placedOf(k);
   const bricksLeft = () => leftOf("brick");
   // The same counts for the building ground in 3D (cells3: [x, z, y, kind, turn]).
-  const placed3Of = k => buildObj().cells3.filter(c => k === "brick" ? isBrick(c[3]) : c[3] === k).length;
+  const placed3Of = k => buildObj().cells3.filter(c => kindPool(c[3]) === k).length;
   const left3Of = k => bought(k) - placed3Of(k);
   function drawBuild(c2, x0, y0, cell) { // bottom-left at (x0, y0)
     buildCells().forEach(([c, r, k]) => {
       const x = x0 + c * cell, y = y0 - (r + 1) * cell;
-      c2.fillStyle = isBrick(k) ? (COLORS[k] || COLORS[0]) : (ITEM_COL[k] || "#fff"); c2.fillRect(x, y, cell, cell);
+      c2.fillStyle = isBrick(k) ? brickCol(k) : (ITEM_COL[k] || "#fff"); c2.fillRect(x, y, cell, cell);
       c2.fillStyle = "rgba(255,255,255,.2)"; c2.fillRect(x, y, cell, Math.max(0.4, cell * .18));
       c2.fillStyle = "rgba(0,0,0,.18)"; c2.fillRect(x, y + cell - Math.max(0.4, cell * .12), cell, Math.max(0.4, cell * .12));
       if (!isBrick(k)) { c2.fillStyle = "rgba(255,255,255,.7)"; c2.fillRect(x + cell * .35, y + cell * .35, cell * .3, cell * .3); }
@@ -2091,7 +2130,8 @@
   const bdCirc = (x, y, r) => "M" + (x - r) + " " + y + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0z";
   const BD_WASH = { door: "#c08a55", window: "#9fd6f6", flower: "#f58db8", tree: "#7cc04d", torch: "#ff9b2f", flag: "#e65a46",
     fence: "#c89a62", roof: "#c9644a", steps: "#aaa3b4", lantern: "#ffd36a", chest: "#c08a55", bed: "#7aa7e0", table: "#c89a62", well: "#a29db0", bridge: "#8cc3e3", signpost: "#e0a85e", watchfire: "#ff9b2f",
-    trophy: "#ff9b2f", banner: "#4a7cc4", fountain: "#8fd0ee", windmill: "#ecd3a2", orbitstatue: "#f2c891" };
+    trophy: "#ff9b2f", banner: "#4a7cc4", fountain: "#8fd0ee", windmill: "#ecd3a2", orbitstatue: "#f2c891",
+    lamppost: "#ffd36a", stairs: "#c08a55", cat: "#eaa35c", dog: "#cfa274", pond: "#8fd0ee", boat: "#d0694c", car: "#4a7cc4", rocket: "#f4ead6" };
   const BD_ART = {
     door: [["M6.5 20.5V9.6a5.5 5.5 0 0 1 11 0v10.9z", 1], ["M12 4.3v16.2", 0], ["M9.2 9.5v1.2M14.8 9.5v1.2", 0], [bdCirc(14.6, 14, .55), 0], ["M4 20.5h16", 0]],
     window: [["M5 4.5h14v13.6H5z", 1], ["M12 4.5v13.6M5 11.3h14", 0], ["M7 6.8l2.2-1.6M14 13.6l2.6-2", 0], ["M3.6 18.1h16.8l-.6 2.4H4.2z", 2]],
@@ -2122,6 +2162,24 @@
       ["M12 8.2L16.95 13.15M12 8.2L7.05 13.15M12 8.2L7.05 3.25M12 8.2L16.95 3.25", 0], [bdCirc(12, 8.2, .8), 2], ["M5 20.5h14", 0]],
     orbitstatue: [["M5.6 15.6h12.8v4.9H5.6z", 5], ["M9.6 13.4h4.8v2.2H9.6z", 5], ["M6.8 9.4a5.2 4.2 0 1 0 10.4 0a5.2 4.2 0 1 0-10.4 0z", 1], [bdCirc(5.7, 10, 1.35), 7], [bdCirc(18.3, 10, 1.35), 7],
       ["M7.7 8.9c2.8-1.3 5.8-1.3 8.6 0v2.2c-2.8 1.2-5.8 1.2-8.6 0z", 9], ["M10 9.2v1.5M14 9.2v1.5", 4], ["M13.6 5.4l1.6-3", 0], [bdCirc(15.3, 2.2, .6), 7], ["M15.6 2.6l2.8.5-2.2 1.3", 7], [bdCirc(12, 18, .7), 4], ["M4 20.5h16", 0]],
+    // the new shop (10 December): drawn from their 3D shapes (site/world3d.js), seen from the front or the side
+    lamppost: [["M9.3 4.8h5.4l-.7 5.2h-4z", 1], [bdCirc(12, 7.3, 1.05), 4], ["M8.3 4.8h7.4L12 2.1z", 9], ["M12 10v8.3M10.1 10h3.8", 0], ["M9.7 18.3h4.6v2.2H9.7z", 5], ["M6.8 20.5h10.4", 0]],
+    stairs: [["M3.6 20.5v-3.6h4.2v-3.6H12V9.7h4.2V6.1h4.2v14.4z", 1], ["M7.8 16.9h12.6M12 13.3h8.4M16.2 9.7h4.2", 0], ["M5.4 13.4L18.6 3.2M5.4 13.4v3.5M11.9 8.4v1.3M18.6 3.2v2.9", 0]],
+    cat: [["M8.3 20.5c-1-4 .4-7.1 3.7-7.1s4.7 3.1 3.7 7.1z", 1], ["M8.4 9.5c0-2.2 1.6-3.7 3.6-3.7s3.6 1.5 3.6 3.7-1.6 3.6-3.6 3.6-3.6-1.4-3.6-3.6z", 1],
+      ["M8.9 7.1l-.4-3.7 2.8 2.2zM15.1 7.1l.4-3.7-2.8 2.2z", 1], [bdCirc(10.6, 9.2, .3), 9], [bdCirc(13.4, 9.2, .3), 9], ["M11.4 10.9l.6.5.6-.5", 0],
+      ["M15.4 19.7c2.8.3 4.6-1.3 4-3.9", 0], ["M10.4 20.5v-2.4M13.6 20.5v-2.4", 0], ["M6 20.5h12.4", 0]],
+    dog: [["M7.9 20.5c-.6-4 .8-6.9 4.1-6.9s4.7 2.9 4.1 6.9z", 1], ["M8.7 9.1c0-2.4 1.5-4 3.3-4s3.3 1.6 3.3 4c0 1.6-.6 2.8-1.6 3.5h-3.4c-1-.7-1.6-1.9-1.6-3.5z", 1],
+      ["M9 6.2c-1.9 0-2.9 2-2.2 4.5 1.2-.3 2-1.3 2.4-2.7zM15 6.2c1.9 0 2.9 2 2.2 4.5-1.2-.3-2-1.3-2.4-2.7z", 2], [bdCirc(10.7, 8.8, .3), 9], [bdCirc(13.3, 8.8, .3), 9],
+      [bdCirc(12, 10.8, .55), 9], ["M9.8 13.4h4.4", 0], [bdCirc(12, 14.4, .5), 4], ["M16.2 18.9c1.9-.4 2.9-1.9 2.6-3.8", 0], ["M5.6 20.5h12.8", 0]],
+    pond: [["M2.8 15.4c0-2.5 4.1-4.4 9.2-4.4s9.2 1.9 9.2 4.4-4.1 4.4-9.2 4.4-9.2-1.9-9.2-4.4z", 1], ["M13.1 15c1.2-.9 2.9-.7 3.5.3l-2 .6 1.4 1c-1.1.6-2.5.3-2.9-.6z", 3], ["M6.4 15.9c1-.5 2.2-.5 3.2 0", 0],
+      ["M5.2 11.6V6.2M7 11.2V8.6", 0], ["M4.7 6.2h1v2.6h-1z", 2]],
+    boat: [["M2.8 14.2h18.4l-2.8 4.9H5.6z", 2], ["M4 16.2h16", 0], ["M11.2 14.2V2.8", 0], ["M12 3.4l6.6 9.4H12z", 8], ["M10.4 4.8L5.6 12.8h4.8z", 8], ["M11.2 2.8l2.4.8-2.4.9", 7],
+      ["M2.4 21.1c2-1 3.6 1 5.6 0s3.6 1 5.6 0 3.6 1 5.6 0", 0]],
+    car: [["M2.8 17.2v-3.4c0-1 .7-1.8 1.7-2l2.9-.5 2.4-3.4c.4-.6 1-.9 1.7-.9h4.2c.7 0 1.3.3 1.7.8l2.7 3.4 1.3.3c1 .2 1.7 1 1.7 2v3.7z", 1],
+      ["M10.6 8.4h2.4v3.1H8.4zM14.4 8.4h1.8l2.3 3.1h-4.1z", 6], [bdCirc(7.2, 18.2, 2.1), 9], [bdCirc(16.8, 18.2, 2.1), 9], [bdCirc(7.2, 18.2, .7), 5], [bdCirc(16.8, 18.2, .7), 5],
+      ["M2.8 14.2h1.6M19.6 14.2h1.6", 0]],
+    rocket: [["M12 2.3c2.6 2.1 3.8 5.3 3.8 9.5v5.4H8.2v-5.4c0-4.2 1.2-7.4 3.8-9.5z", 1], ["M12 2.3c1.7 1.4 2.8 3.1 3.3 5.3H8.7c.5-2.2 1.6-3.9 3.3-5.3z", 7],
+      [bdCirc(12, 10.6, 1.7), 6], ["M8.2 13.1l-3 3.5v2.7l3-1.6zM15.8 13.1l3 3.5v2.7l-3-1.6z", 7], ["M9.8 17.2h4.4l.6 1.8H9.2z", 5], ["M10.4 19c.3 1.3.9 2.2 1.6 2.6.7-.4 1.3-1.3 1.6-2.6z", 4]],
   };
   // washes for a part in a set colour: 2 wood, 3 leaf, 4 gold, 5 stone, 6 water, 7 roof red, 8 sail cloth, 9 Orbit's dark glass
   const BD_FILL = [null, null, "#c89a62", "#7cc04d", "#f1c94b", "#aaa3b4", "#8fd0ee", "#d0694c", "#f4ead6", "#4a4352"];
@@ -2153,9 +2211,13 @@
     7: ["#a8a39a", "M3 9.4h18M3 16h18M9.6 3.4v6M15.4 9.4V16M8.2 16v4.8", "rgba(58,52,46,.5)"],
     8: ["#bfe6f5", "M6 16.4l8.6-8.6M9.6 19l9-9", "rgba(255,255,255,.95)"],
     9: ["#e8c766", "M4.6 5.4l2.6 13.8M8.6 4.6l1.6 15M12.6 4.2l.6 15.4M16.4 4.6l-.8 15M19.6 5.6l-2 13.2", "rgba(140,98,26,.55)"],
+    // the new shop's white brick (grey brush marks: white paint on white paper), gold brick (shine) and clear glass block (its frame and a light streak)
+    11: ["#f7f4ee", "M4 6.8q8-1.5 16 .2M4.6 15.8q7-1 15 .6", "rgba(120,104,90,.4)"],
+    13: ["#ecc85e", "M5.6 8.4q2.4-2.6 5.6-3M14.4 18.6l4.2-4.2M16.6 6.4l.1 2.6M15.4 7.6l2.6.1", "rgba(255,246,206,.95)"],
+    14: ["#e4f3f8", "M4.2 4.2h15.6v15.6H4.2zM7.4 15.6l7.8-7.8", "rgba(96,150,172,.6)"],
   };
   function bdBrick(k, v, ghost) {
-    const m = BD_MAT[k], col = m ? m[0] : COLORS[k] || COLORS[0];
+    const m = BD_MAT[k], col = m ? m[0] : brickCol(k);
     if (m) return '<svg class="bd-paint bd-mat' + (ghost ? " bd-mghost" : "") + '" viewBox="0 0 24 24" preserveAspectRatio="none" aria-hidden="true"><path d="' + bdBlob(v) + '" fill="' + (ghost ? "none" : col) + '"/>' +
       '<path class="bd-grain" d="' + m[1] + '" style="stroke:' + (ghost ? "rgba(110,84,62,.4)" : m[2]) + '"/><path class="bd-edge" d="' + bdBlob(v + 3) + '"/></svg>';
     return '<svg class="bd-paint" viewBox="0 0 24 24" preserveAspectRatio="none" aria-hidden="true"><path d="' + bdBlob(v) + '" fill="' + col + '"/>' +
@@ -3102,7 +3164,7 @@
   // The shop turns diamonds into bricks and things. Nothing is given for free: he decides what to buy.
   // The plot is a plan in his journal: squared paper, bricks painted on, things drawn in ink with a wash of colour.
   let paint = 0, saveTimer = null, btab = "build", clearTimer = null;
-  const kindName = k => isBrick(k) ? "brick" : k;
+  const kindName = k => kindPool(k);   // the pool a piece comes from: "brick", a new pack's id (kinds 10 to 14), or the thing
   const BD_HINT = "Pick a brick. Then tap a square. Tap it again to take it back.";
   const bdPlural = (n, one, many) => n + " " + (n === 1 ? one : many);
   const bdItem = k => ITEMS.find(x => x.id === k) || { id: k, name: k };
@@ -3118,12 +3180,13 @@
     "Clear all": "全部清除", "Tap again to clear all": "再点一下，全部清除", "Saved": "已保存",
     "Finish a level to earn diamonds. Island tests give extra.": "完成一关就得到钻石。小岛测验给得更多。",
   }, [
-    [/^You have (\d+) diamonds?\.$/, "你有 $1 颗钻石。"],
-    [/^You need (\d+) more diamonds?\.$/, "还差 $1 颗钻石。"],
-    [/^You have (\d+)$/, "你有 $1 个"],
-    [/^(\d+) bricks? · (\d+) diamonds?$/, "$1 块砖 · $2 颗钻石"],
-    [/^No (door|window|flower|tree|torch|flag|fence|roof|lantern|chest|bed|table|well|bridge|signpost)s left\. Buy one in the shop\.$/, m => "没有" + BD_ZH_NAME[m[1]] + "了。去商店买一个吧。"],
+    [/^You have ([\d,]+) diamonds?\.$/, "你有 $1 颗钻石。"],
+    [/^You need ([\d,]+) more diamonds?\.$/, "还差 $1 颗钻石。"],
+    [/^You have ([\d,]+)$/, "你有 $1 个"],
+    [/^([\d,]+) bricks? · ([\d,]+) diamonds?$/, "$1 块砖 · $2 颗钻石"],
+    [/^No (door|window|flower|tree|torch|flag|fence|roof|lantern|chest|bed|table|well|bridge|signpost|cat|dog|pond|boat|car|rocket)s left\. Buy one in the shop\.$/, m => "没有" + BD_ZH_NAME[m[1]] + "了。去商店买一个吧。"],
     [/^No steps left\. Buy one in the shop\.$/, "没有台阶了。去商店买一个吧。"],
+    [/^No stairs left\. Buy one in the shop\.$/, "没有楼梯了。去商店买一个吧。"], [/^No lamp posts left\. Buy one in the shop\.$/, "没有路灯了。去商店买一个吧。"],
     [/^Spell (\d+) more words?\.$/, "再学会拼 $1 个单词。"],
     [/^No (watch trophies|hero banners|fountains|windmills|Orbit statues) left\. Buy one in the shop\.$/, m => "没有" + { "watch trophies": "守夜奖杯", "hero banners": "英雄旗帜", fountains: "喷泉", windmills: "风车", "Orbit statues": "Orbit 雕像" }[m[1]] + "了。去商店买一个吧。"],
   ]);
@@ -3143,13 +3206,16 @@
   // The head: bricks still to place and diamonds to spend. The Shop tab carries the diamonds too.
   function bdHead() {
     const d = diamonds(), b = Math.max(0, bricksLeft());
-    $("bricksLeft").innerHTML = '<span class="bd-hc">' + bdBrick(0, 1) + bdPlural(b, "brick", "bricks") + '</span> · <span class="bd-hc bd-gem">' + ICON("gem") + bdPlural(d, "diamond", "diamonds") + "</span>";
-    $("bDia").innerHTML = ICON("gem") + "<small>" + d + "</small>";
+    $("bricksLeft").innerHTML = '<span class="bd-hc">' + bdBrick(0, 1) + bdPlural(b, "brick", "bricks") + '</span> · <span class="bd-hc bd-gem">' + ICON("gem") + W.num(d) + (d === 1 ? " diamond" : " diamonds") + "</span>";
+    $("bDia").innerHTML = ICON("gem") + "<small>" + W.num(d) + "</small>";
   }
 
   // The shop: price tags on strings, one string for the first two stages and one for the rest.
   // A thing whose stage is not open yet hangs as an outline and says how many more words open it.
-  const BD_ZH_NAME = { brick: "砖", door: "门", window: "窗", torch: "火把", flower: "花", tree: "树", flag: "旗", fence: "栅栏", roof: "屋顶", steps: "台阶", lantern: "灯笼", chest: "箱子", bed: "床", table: "桌子", well: "井", bridge: "桥", signpost: "路标" };
+  const BD_ZH_NAME = { brick: "砖", door: "门", window: "窗", torch: "火把", flower: "花", tree: "树", flag: "旗", fence: "栅栏", roof: "屋顶", steps: "台阶", lantern: "灯笼", chest: "箱子", bed: "床", table: "桌子", well: "井", bridge: "桥", signpost: "路标",
+    cat: "小猫", dog: "小狗", pond: "池塘", boat: "小船", car: "小汽车", rocket: "火箭" };
+  const bdGem = n => ICON("gem") + W.num(n);   // a price: the gem and the number with its comma (1,500)
+  const bdNeed = need => '<p class="bd-need">You need ' + W.num(need) + " more " + (need === 1 ? "diamond." : "diamonds.") + "</p>";
   const bdSpellMore = at => { const n = Math.max(1, at - canSpell()); return "Spell " + n + " more " + (n === 1 ? "word." : "words."); };
   const bdLockLine = k => bdSpellMore(shopStageOf(k).at);   // short: the tag itself shows what opens
   // The four materials, under the tags: open ones painted, the others as outlines with the words still to spell.
@@ -3168,24 +3234,25 @@
   }
   function renderShop() {
     const d = diamonds(); bdHead();
-    const goodOf = k => k === "brick" ? { id: "brick", name: "Bricks", note: "10 in a pack" } : bdItem(k);
-    const art = (k, cls) => k === "brick" ? '<span class="bd-wall' + (cls ? " " + cls : "") + '">' + [0, 1, 4, 5].map((c, i) => bdBrick(c, i + 2)).join("") + "</span>" : bdThing(k, cls);
+    const goodOf = k => k === "brick" ? { id: "brick", name: "Bricks", note: "10 in a pack" } : BRICKS_V2.some(b => b.id === k) ? { id: k, name: BRICKS_V2.find(b => b.id === k).name, note: "10 in a pack" } : bdItem(k);
+    const art = (k, cls) => k === "brick" ? '<span class="bd-wall' + (cls ? " " + cls : "") + '">' + [0, 1, 4, 5].map((c, i) => bdBrick(c, i + 2)).join("") + "</span>"
+      : BRICKS_V2.some(b => b.id === k) ? '<span class="bd-wall' + (cls ? " " + cls : "") + '">' + [2, 5, 3, 6].map(v => bdBrick(BRICKS_V2.find(b => b.id === k).kind, v)).join("") + "</span>" : bdThing(k, cls);
     let n = 0;
     const tag = g => {
       const price = PRICES[g.id], need = price - d, open = isOpenGood(g.id), tilt = [-.7, .5, -.3, .8, -.5, .3, -.8][n++ % 7];
       if (!open) return '<div class="good bd-good bd-locked" style="--bd-tilt:' + tilt + 'deg"><div class="bd-tag">' +
         '<i class="bd-hole" aria-hidden="true"></i><span class="bd-art">' + art(g.id, "bd-ghost") + "</span>" +
         '<span class="bd-what"><b class="bd-name zhk">' + W.esc(g.name) + "</b></span>" +
-        '<span class="bd-price" aria-label="' + price + ' diamonds">' + ICON("gem") + price + "</span>" +
+        '<span class="bd-price" aria-label="' + price + ' diamonds">' + bdGem(price) + "</span>" +
         '<p class="bd-lock">' + ICON("lock") + "<span>" + (isPrize(g.id) ? bdPrizeLine(g.id) : bdLockLine(g.id)) + "</span></p>" +
         '<button type="button" class="btn buy" data-k="' + g.id + '" disabled hidden>Buy</button></div></div>';
       return '<div class="good bd-good' + (g.id === "brick" ? " bd-pack" : "") + (need > 0 ? " bd-cant" : "") + '" style="--bd-tilt:' + tilt + 'deg"><div class="bd-tag">' +
         '<i class="bd-hole" aria-hidden="true"></i><span class="bd-art">' + art(g.id) + "</span>" +
         '<span class="bd-what"><b class="bd-name zhk">' + W.esc(g.name) + "</b>" + (g.note ? '<small class="bd-note zhk">' + W.esc(g.note) + "</small>" : "") + "</span>" +
-        '<span class="bd-price" aria-label="' + price + ' diamonds">' + ICON("gem") + price + "</span>" +
-        (bought(g.id) > 0 ? '<p class="bd-own">You have ' + bought(g.id) + "</p>" : "") +   // said only once he owns one
+        '<span class="bd-price" aria-label="' + price + ' diamonds">' + bdGem(price) + "</span>" +
+        (bought(g.id) > 0 ? '<p class="bd-own">You have ' + W.num(bought(g.id)) + "</p>" : "") +   // said only once he owns one
         '<button type="button" class="btn buy" data-k="' + g.id + '"' + (need > 0 ? " disabled hidden" : "") + ">Buy</button>" +   // what he cannot pay yet says so in place of a shut button
-        (need > 0 ? '<p class="bd-need">You need ' + need + " more " + (need === 1 ? "diamond." : "diamonds.") + "</p>" : '<p class="bd-need"></p>') +
+        (need > 0 ? bdNeed(need) : '<p class="bd-need"></p>') +
         "</div></div>";
     };
     const strings = [SHOP_STAGES.slice(0, 2), SHOP_STAGES.slice(2)];
@@ -3198,18 +3265,23 @@
     // the prizes: a third string, one tag for each, shut until its island test is finished (20-build-data.js PRIZES)
     // Small tags: the picture, the name with its price, then Buy (or what is missing, or when it opens).
     const ptag = p => {
-      const open = isOpenGood(p.id), need = p.price - d, tilt = [-.5, .4, -.3, .6, -.4][PRIZES.indexOf(p)];
-      return '<div class="good bd-good bd-prize' + (open ? (need > 0 ? " bd-cant" : "") : " bd-locked") + '" style="--bd-tilt:' + tilt + 'deg"><div class="bd-tag">' +
+      const open = isOpenGood(p.id), need = p.price - d, tilt = [-.5, .4, -.3, .6, -.4, .5, -.6, .3][p.v2 != null ? p.v2 : PRIZES.indexOf(p)];
+      return '<div class="good bd-good bd-prize' + (isPack(p.id) ? " bd-v2pack" : "") + (open ? (need > 0 ? " bd-cant" : "") : " bd-locked") + '" style="--bd-tilt:' + tilt + 'deg"><div class="bd-tag">' +
         '<i class="bd-hole" aria-hidden="true"></i><span class="bd-art">' + art(p.id, open ? "" : "bd-ghost") + "</span>" +
         '<span class="bd-pline"><b class="bd-name zhk">' + W.esc(p.name) + "</b>" +
-        '<span class="bd-price" aria-label="' + p.price + ' diamonds">' + ICON("gem") + p.price + "</span></span>" +
+        '<span class="bd-price" aria-label="' + p.price + ' diamonds">' + bdGem(p.price) + "</span></span>" +
+        (isPack(p.id) ? '<small class="bd-note zhk">10 in a pack</small>' : "") +
         (!open ? '<p class="bd-lock">' + ICON("lock") + "<span>" + bdPrizeLine(p.id) + "</span></p>"
-          : (bought(p.id) > 0 ? '<p class="bd-own">You have ' + bought(p.id) + "</p>" : "") +
-            (need > 0 ? '<p class="bd-need">You need ' + need + " more " + (need === 1 ? "diamond." : "diamonds.") + "</p>" : '<button type="button" class="btn buy" data-k="' + p.id + '">Buy</button>')) +
+          : (bought(p.id) > 0 ? '<p class="bd-own">You have ' + W.num(bought(p.id)) + "</p>" : "") +
+            (need > 0 ? bdNeed(need) : '<button type="button" class="btn buy" data-k="' + p.id + '">Buy</button>')) +
         "</div></div>";
     };
     const prizes = PRIZES_ON ? '<div class="bd-tags bd-prizes"><span class="bd-prlabel zhk">Prizes</span><div class="bd-stage">' + PRIZES.map(ptag).join("") + "</div></div>" : "";
-    $("shop").innerHTML = strings.map(st => '<div class="bd-tags">' + st.map(s => '<div class="bd-stage' + (canSpell() >= s.at ? "" : " bd-shut") + '">' + s.goods.map(k => tag(goodOf(k))).join("") + "</div>").join("") + "</div>").join("") + prizes + bdMats();
+    // the new shop (Preview, 10 December): two more strings of small tags, only for the test account or with shop_v2 on
+    const v2tag = (g, i) => ptag({ id: g.id, name: g.name, price: PRICES[g.id], v2: i });
+    const v2 = shopV2() ? '<div class="bd-tags bd-prizes bd-v2"><span class="bd-prlabel zhk">More bricks</span><div class="bd-stage">' + BRICKS_V2.map(v2tag).join("") + "</div></div>" +
+      '<div class="bd-tags bd-prizes bd-v2"><span class="bd-prlabel zhk">More things</span><div class="bd-stage">' + THINGS_V2.map(v2tag).join("") + "</div></div>" : "";
+    $("shop").innerHTML = strings.map(st => '<div class="bd-tags">' + st.map(s => '<div class="bd-stage' + (canSpell() >= s.at ? "" : " bd-shut") + '">' + s.goods.map(k => tag(goodOf(k))).join("") + "</div>").join("") + "</div>").join("") + prizes + v2 + bdMats();
     $("shop").querySelectorAll(".buy").forEach(b => b.onclick = () => buy(b.dataset.k));
     // "Finish a level to earn diamonds" only while he has none to spend: the page keeps its room for the tags.
     const hint = $("shopTab").querySelector(":scope > .hint"); if (hint) hint.hidden = d >= PRICES.brick;
@@ -3217,9 +3289,11 @@
   }
   function buy(k) {
     if (diamonds() < PRICES[k] || !isOpenGood(k)) { W.sfx("squash"); return; }
-    const b = buildObj(), add = k === "brick" ? BRICKS_PER_DIAMOND : 1; b.bought = Object.assign({}, b.bought); b.bought[k] = (b.bought[k] || 0) + add;   // a pack: 10 bricks
-    student.build = b; W.sfx("pop"); logEvent("bought", Object.assign({ item: k, price: PRICES[k], left: diamonds() }, k === "brick" ? { bricks: add } : {}));
-    if (k !== "brick" || !isBrick(paint)) paint = k === "brick" ? (isBrick(paint) ? paint : 0) : k; // what he just bought is ready in his hand
+    const b = buildObj(), add = isPack(k) ? BRICKS_PER_DIAMOND : 1; b.bought = Object.assign({}, b.bought); b.bought[k] = (b.bought[k] || 0) + add;   // a pack: 10 bricks
+    student.build = b; W.sfx("pop"); logEvent("bought", Object.assign({ item: k, price: PRICES[k], left: diamonds() }, isPack(k) ? { bricks: add } : {}));
+    const pk = BRICKS_V2.find(x => x.id === k);   // a new pack: its colour is ready in his hand
+    if (pk) paint = pk.kind;
+    else if (k !== "brick" || !isBrick(paint)) paint = k === "brick" ? (isBrick(paint) && !brickV2(paint) ? paint : 0) : k; // what he just bought is ready in his hand
     renderShop(); renderStats(); saveBuild();
     const tag = $("shop").querySelector('.buy[data-k="' + k + '"]'); if (tag) { const g = tag.closest(".bd-good"); g.classList.add("bd-just"); setTimeout(() => g.classList.remove("bd-just"), 500); }
   }
@@ -3239,19 +3313,22 @@
     bdHead();
     const bl = bricksLeft();
     const sw = COLORS.map((col, i) => '<button type="button" class="swatch bd-sw' + (paint === i ? " on" : "") + (bl > 0 ? "" : " none") + '" data-k="' + i + '" aria-pressed="' + (paint === i) + '" aria-label="' + COLOR_NAMES[i] + '">' + bdBrick(i, i) + "</button>").join("");
+    // the new shop's packs (kinds 10 to 14): a swatch each, with its own count, once he has bought one
+    const sw2 = BRICKS_V2.filter(p => bought(p.id) > 0).map(p => { const n = Math.max(0, leftOf(p.id)); return '<button type="button" class="swatch bd-item' + (paint === p.kind ? " on" : "") + (n > 0 ? "" : " none") + '" data-k="' + p.kind + '" aria-pressed="' + (paint === p.kind) + '" aria-label="' + W.esc(p.one) + ", " + n + ' left">' + bdBrick(p.kind, p.kind) + '<small class="bd-n">' + n + " left</small></button>"; }).join("");
     const it = ITEMS.map(x => { const n = leftOf(x.id); return '<button type="button" class="swatch item bd-item' + (paint === x.id ? " on" : "") + (n > 0 ? "" : " none") + '" data-k="' + x.id + '" aria-pressed="' + (paint === x.id) + '" aria-label="' + W.esc(x.name) + ", " + n + ' left"' + (isOpenGood(x.id) || bought(x.id) > 0 ? "" : " hidden") + ">" + bdThing(x.id) + '<small class="bd-n">' + n + " left</small></button>"; }).join("");
     $("palette").innerHTML = '<div class="bd-pg"><span class="bd-plabel zhk">Bricks</span><div class="bd-row">' + sw + '</div><small class="bd-left' + (bl > 0 ? "" : " bd-zero") + '">' + Math.max(0, bl) + ' left</small></div>' +
+      (sw2 ? '<div class="bd-pg"><span class="bd-plabel zhk">More bricks</span><div class="bd-row">' + sw2 + "</div></div>" : "") +
       '<div class="bd-pg"><span class="bd-plabel zhk">Things</span><div class="bd-row">' + it + "</div></div>";
     $("palette").querySelectorAll(".swatch").forEach(b => b.onclick = () => { const k = b.dataset.k; paint = /^\d+$/.test(k) ? +k : k; W.sfx("pop"); renderBuild(); bdSetHint(bdDefaultHint()); });
     let h = "";
     for (let r = GR - 1; r >= 0; r--) for (let c = 0; c < GC; c++) {
       const k = map[c + "," + r], on = k != null, brick = on && isBrick(k);
       h += '<button type="button" class="cell' + (on ? " on" : "") + (on && !brick ? " thing" : "") + '" data-c="' + c + '" data-r="' + r + '" aria-label="' +
-        (on ? (brick ? COLOR_NAMES[k] || "Brick" : bdItem(k).name) + ", tap to take it back" : "Empty square") + '">' + (brick ? bdBrick(k, c * 5 + r * 3) : on ? bdThing(k) : "") + "</button>";
+        (on ? (brick ? brickName(k) : bdItem(k).name) + ", tap to take it back" : "Empty square") + '">' + (brick ? bdBrick(k, c * 5 + r * 3) : on ? bdThing(k) : "") + "</button>";
     }
     $("grid").innerHTML = h;
     $("grid").classList.toggle("bd-thingmode", !isBrick(paint));
-    $("grid").style.setProperty("--bd-ghost", isBrick(paint) ? (COLORS[paint] || COLORS[0]) : "transparent");
+    $("grid").style.setProperty("--bd-ghost", isBrick(paint) ? brickCol(paint) : "transparent");
     $("grid").querySelectorAll(".cell").forEach(b => b.onclick = () => placeBrick(+b.dataset.c, +b.dataset.r));
     if (!$("buildHint").classList.contains("bd-warn")) bdSetHint(bdDefaultHint());
     bdClearReset();
@@ -3262,15 +3339,15 @@
     else if (leftOf(kindName(paint)) > 0) { cells.push([c, r, paint]); W.sfx("pop"); }
     else {
       const need = kindName(paint);
-      const many = isPrize(need) ? { trophy: "watch trophies", banner: "hero banners", orbitstatue: "Orbit statues" }[need] || need + "s" : need === "steps" ? need : need + "s";
-      bdSetHint(need === "brick" ? "No bricks left. Buy some in the shop." : "No " + many + " left. Buy one in the shop.", true); W.sfx("squash"); return;
+      const many = isPrize(need) ? { trophy: "watch trophies", banner: "hero banners", orbitstatue: "Orbit statues" }[need] || need + "s" : need === "steps" || need === "stairs" ? need : need === "lamppost" ? "lamp posts" : need + "s";
+      bdSetHint(isPack(need) ? "No bricks left. Buy some in the shop." : "No " + many + " left. Buy one in the shop.", true); W.sfx("squash"); return;
     }
     $("buildHint").classList.remove("bd-warn");
     student.build = { cells, bought: b.bought, cells3: b.cells3 }; renderBuild(); saveBuild();
   }
   function saveBuild() {
     $("bSaved").textContent = "";
-    clearTimeout(saveTimer); saveTimer = setTimeout(async () => { const { error } = await sb.from("students").update({ build: student.build }).eq("id", student.id); $("bSaved").innerHTML = error ? "" : ICON("check") + '<span class="zhk">Saved</span>'; if (error) banner("No internet? Your build was not saved."); else logEvent("build_saved", { bricks: placedOf("brick"), things: buildCells().length - placedOf("brick") }); }, 600);
+    clearTimeout(saveTimer); saveTimer = setTimeout(async () => { const { error } = await sb.from("students").update({ build: student.build }).eq("id", student.id); $("bSaved").innerHTML = error ? "" : ICON("check") + '<span class="zhk">Saved</span>'; if (error) banner("No internet? Your build was not saved."); else logEvent("build_saved", { bricks: placedOf("brick"), things: buildCells().filter(c => !isBrick(c[2])).length }); }, 600);
   }
   // "Clear all" asks once more before it clears; the second tap must come within a few seconds.
   function bdClearReset() { const x = $("bClear"); clearTimeout(clearTimer); x.dataset.sure = ""; x.classList.remove("bd-sure"); x.innerHTML = ICON("trash") + "<span>Clear all</span>"; x.disabled = !buildCells().length; }
@@ -3295,7 +3372,7 @@
       student.build_picture = dataUrl; student.build_picture_at = at; return true;
     } catch (e) { bdPicAt = 0; return false; }
   }
-  window.WW_SHOP = Object.freeze({ saveIslandPicture, materialOpen, spentOn, BRICKS_PER_DIAMOND, MATERIALS });
+  window.WW_SHOP = Object.freeze({ saveIslandPicture, materialOpen, spentOn, BRICKS_PER_DIAMOND, MATERIALS, BRICKS_V2, THINGS_V2, shopV2, PRICES, isOpenGood });
   // ============ building on the whole island (part 72-build3d, prefix b3) ============
   // The shop's "Build on the island" closes the page; the camera starts above him and the island's grid shows.
   // Dragging slides the view over the island like a map, two buttons turn it, the wheel or a pinch zooms.
@@ -3336,7 +3413,7 @@
   const b3Cells = () => buildObj().cells3;
   const b3Words = () => words.filter(w => INTRO(w) && w.level >= 2);
   const b3Overdue = w => !!(w && w.due && w.due < today());
-  const b3Left = k => /^w:/.test(k) ? (b3Cells().some(c => c[3] === k) ? 0 : 1) : left3Of(isBrick(k) ? "brick" : k);
+  const b3Left = k => /^w:/.test(k) ? (b3Cells().some(c => c[3] === k) ? 0 : 1) : left3Of(kindPool(k));   // a new pack (kinds 10 to 14) has its own pool
   function b3Mats() { try { if (typeof MATERIALS !== "undefined" && Array.isArray(MATERIALS)) return MATERIALS; } catch (e) { /* not there yet */ } return B3_MATS; }
   function b3MatOpen(id) { try { if (typeof materialOpen === "function") return !!materialOpen(id); } catch (e) { /* not there yet */ } return true; }
   const b3MatLine = id => { const m = b3Mats().find(x => x.id === id), n = Math.max(1, (m ? m.at : 0) - canSpell()); return "Spell " + n + " more " + (n === 1 ? "word." : "words."); };
@@ -3428,7 +3505,8 @@
     const mats = b3Mats().map(m => b3MatOpen(m.id)
       ? b3Tile(m.id, b3MatArt(m.id), bl, m.name, "b3-brick b3-mat")
       : '<button type="button" class="b3-tile b3-locked" data-k="' + m.id + '" data-lock="1" aria-label="' + W.esc(m.name + ". " + b3MatLine(m.id)) + '"><span class="b3-chip">' + b3MatArt(m.id) + "</span>" + ICON("lock", "b3-lk") + "</button>").join("");
-    const bricks = bl > 0 ? COLORS.map((c, i) => b3Tile(i, bdBrick(i, i), bl, COLOR_NAMES[i], "b3-brick")).join("") + mats : "";
+    const packs = BRICKS_V2.filter(p => left3Of(p.id) > 0).map(p => b3Tile(p.kind, bdBrick(p.kind, p.kind), left3Of(p.id), p.one, "b3-brick b3-v2")).join("");   // the new shop's packs: each its own count
+    const bricks = (bl > 0 ? COLORS.map((c, i) => b3Tile(i, bdBrick(i, i), bl, COLOR_NAMES[i], "b3-brick")).join("") + mats : "") + packs;
     const things = ITEMS.filter(x => left3Of(x.id) > 0).map(x => b3Tile(x.id, bdThing(x.id), left3Of(x.id), x.name)).join("");
     const figs = b3Words().filter(w => b3Left("w:" + w.id) > 0).map(w => {
       const src = picSrc(w), pale = b3Overdue(w);
@@ -3500,6 +3578,50 @@
     b3line = ""; b3Render();
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("b3-on")) { e.preventDefault(); b3Exit(); } });
+  // ============ the bonus for 4 days in a row (part 79-bonus, prefix bn-; the tutor, 10 December: "it must be 4 consecutive days") ============
+  // A day counts when he finished at least one level that calendar day (his device's date, as doneToday() counts). On the 4th
+  // day in a row: +1,000 diamonds, once; then the count starts again (the next on the 8th day in a row, the 12th, ...). A day
+  // with no level finished: the count starts again from the next day he plays. Paid as its own quests row, as the school words
+  // pay theirs: { quest_day: null, kind: "bonus4", bonus_day: "YYYY-MM-DD", diamonds_earned: 1000 } and no "completed" (that
+  // would count as a level). The database (deploy/diamonds-100.sql) takes such a row only for 1,000 and only once in 4 days
+  // for one student, so his device cannot pay itself twice. Nothing else is stored: the count comes from his finished levels.
+  // The level's end page (80-level.js renderEnd) calls bnCheck() after the level is saved, then shows bnEndLine():
+  // days 1 to 3 of a count: "Day 2 of 4 in a row"; the 4th: "4 days in a row! +1,000" (the counter goes up as for any pay).
+  const BN_PAY = 1000, BN_KIND = "bonus4", BN_DAYS = 4;
+  function bnLevelDays() {
+    const s = new Set();
+    quests.forEach(x => { if (x.completed && x.finished_at && x.quest_day != null && !x.kind) s.add(W.dkey(new Date(x.finished_at))); });
+    return s;
+  }
+  // how many days in a row end on day t (today when left out): 0 when no level was finished that day
+  function bnRun(t) { const days = bnLevelDays(); let k = t || today(), n = 0; while (days.has(k)) { n++; k = W.addDays(k, -1); } return n; }
+  const bnPaidOn = t => quests.some(x => x.kind === BN_KIND && x.bonus_day === t);
+  let bnPaying = false, bnJust = null;   // bnJust: the day this page paid it (its end page shows the +1,000)
+  async function bnCheck() {
+    const t = today(), n = bnRun(t);
+    if (!student || practising() || n < BN_DAYS || n % BN_DAYS || bnPaidOn(t) || bnPaying) return false;
+    bnPaying = true;
+    try {
+      const { data, error } = await sb.from("quests").insert({ student_id: student.id, quest_day: null, kind: BN_KIND, bonus_day: t, started_at: new Date().toISOString(), diamonds_earned: BN_PAY }).select().single();
+      if (error || !data) { if (!/bonus/i.test((error && error.message) || "")) banner("No internet? Your diamonds were not saved."); return false; }   // refused by the rule: it was paid already
+      quests.push(data); bnJust = t;
+      logEvent("bonus4", { day: t, run: n, diamonds: BN_PAY });
+      return true;
+    } catch (e) { return false; } finally { bnPaying = false; }
+  }
+  // The line on the level's end page (never a 0: a day that starts a new count is "Day 1 of 4").
+  function bnEndLine() {
+    const t = today(), n = bnRun(t), d = n % BN_DAYS;
+    if (!n) return "";
+    if (!d) return !bnPaidOn(t) ? "" : bnJust === t
+      ? '<p class="lv-gems bn-line bn-paid">' + ICON("gem") + "<span>" + BN_DAYS + " days in a row! +" + W.num(BN_PAY) + "</span></p>"
+      : '<p class="do bn-line bn-count">' + BN_DAYS + " days in a row!</p>";
+    return '<p class="do bn-line bn-count">Day ' + d + " of " + BN_DAYS + " in a row</p>";
+  }
+  window.WW_BONUS = Object.freeze({ run: bnRun, paidOn: bnPaidOn, line: bnEndLine, pay: bnCheck });   // for the checks (tests/test-shop.js)
+  if (ZH) ZH.add({ "4 days in a row!": "连续4天！" }, [
+    [/^4 days in a row! \+([\d,]+)$/, "连续4天！+$1"], [/^Day (\d) of 4 in a row$/, "连续第$1天，共4天"]
+  ]);
   // ============ the quest (one level) ============
   // Old words first: he hears each one and types it (the first try scores), then sees it again; a word that was not right
   // gets one small extra game at the end of the part. Then the day's new words TAKE TURNS, round by round:
@@ -3553,7 +3675,17 @@
   // The tutor's own list wins (students.island_words: { "10": ["because", ...] }): those words, only words that are his, in
   // her order, at most 10. islandChoice(level) -> { words, by: "tutor" | "system" }; quest_start saves both.
   const ISLAND_N = 10;
-  const LEVEL_DONE = 5;   // diamonds for finishing a level (28 November; was 2); the night watch's morning page counts with it too (86-raid.js)
+  // Diamonds (x100 on 10 December, the tutor's choice "A"): 500 for finishing a level (28 November: 5; before: 2), 100 for a
+  // word right on its first try, 500 more for an island test, and OLD_PAY more for an old word (the old-words part: the 1-,
+  // 4- and 14-day meetings) right on its first try with no hint (10 December). The night watch's morning page counts with
+  // levelPay too (86-raid.js).
+  const LEVEL_DONE = 500, WORD_PAY = 100, OLD_PAY = 150, TEST_PAY = 500;
+  // What a level pays in all when it is finished for the first time: what was paid word by word (counted across a stop: never
+  // less than the first-try counters on the row), the level, and the island test.
+  function levelPay(r, day) {
+    const scored = (r.new_right || 0) + (r.reviews_right || 0) + (r.test_right || 0);
+    return Math.max(r.diamonds_earned || 0, scored * WORD_PAY) + LEVEL_DONE + (isTest(day) ? TEST_PAY : 0);
+  }
   function islandTutor(level) {
     let m = student && student.island_words;
     if (typeof m === "string") { try { m = JSON.parse(m); } catch (e) { m = null; } }
@@ -3856,7 +3988,8 @@
       '<input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="' + (ph || "type the word here") + '" aria-label="Type the word"></label>' +
       '<button type="submit" class="btn primary" id="check">Check</button></form>' + hintRow("lv", "fb") + '<div class="stamp" id="lvStamp" hidden></div>';
   }
-  const GEM_STAMP = "<span>first try</span><b>+1" + ICON("gem") + "</b><span>kept</span>", MEM_STAMP = '<span>first try</span><b class="lv-stw">no help</b>';
+  const gemStamp = n => "<span>first try</span><b>+" + W.num(n) + ICON("gem") + "</b><span>kept</span>";   // what this word paid (100, or 250 for an old word)
+  const GEM_STAMP = gemStamp(WORD_PAY), MEM_STAMP = '<span>first try</span><b class="lv-stw">no help</b>';
   function stampOn(html) { const s = $("lvStamp"); if (s) { s.innerHTML = html; s.hidden = false; } }
   function gapHtml(s, k) { const kk = W.key(k); return W.esc(String(s).replace(/[\u2018\u2019]/g, "'")).replace(/[A-Za-z]+(?:&#39;[A-Za-z]+)?/g, t => W.key(t.replace(/&#39;/g, "'")).indexOf(kk) !== -1 ? '<span class="gapline"></span>' : t); }
   // Typing: the word stays hidden. After a miss: "Not yet. Try again." and the Hint button; nothing of the word shows unless he asks.
@@ -4246,7 +4379,7 @@
       const line = right ? (w.level >= W.DIAMOND ? "Star word! You kept it." : "Ladder step " + w.level + ". Back in " + back + (back === 1 ? " day." : " days.")) : "It comes back tomorrow.";
       qp(head() + title(right ? "Right, first try" : "Look at it again", line) +
         '<div class="meet">' + pkPicHtml(w) + "<div>" + beatsHtml(w, { heard: true }) + '<p class="mean nozh">' + W.esc(w.meaning_en) + (w.meaning_zh ? ' <span class="zh">' + W.esc(w.meaning_zh) + "</span>" : "") + "</p></div></div>" +
-        (right && !practising() ? '<div class="stamp">' + GEM_STAMP + "</div>" : "") +
+        (right && !practising() ? '<div class="stamp">' + gemStamp((q.paid && q.paid[w.id]) || WORD_PAY) + "</div>" : "") +
         '<footer class="pg-foot"><button type="button" class="btn" id="hear">' + ICON("speaker") + 'Hear the word</button><span class="grow"></span><button type="button" class="btn primary" id="go">Next' + ICON("arrow") + "</button></footer>");
       $("hear").onclick = () => W.speak(k); $("go").onclick = nextStep; $("go").focus();
     }
@@ -4400,7 +4533,7 @@
   }
 
   // ---- one new-rule word at the end of a level: a word he was never taught that follows the island's rule ----
-  // He hears it and types it, ONE try; then the spelling is shown in beats either way. +1 diamond when right; no ladder.
+  // He hears it and types it, ONE try; then the spelling is shown in beats either way. +100 diamonds when right; no ladder.
   const probeList = isl => ((window.WW_PROBES || {})[isl] || []).filter(p => p && p.word && !words.some(w => W.key(w.word) === W.key(p.word)));
   const probeKey = () => "ww.probes." + (student ? student.id : "");
   // Loop test, 25 November: (1) a word without a recording is not said at all on a laptop whose own voice is silent, and the
@@ -4458,7 +4591,7 @@
       probeUsed(it.island, p.word);
       if (!q.practice) {
         try { await sb.from("attempts").insert({ student_id: student.id, session_id: todaySession ? todaySession.id : null, quest_id: q.row ? q.row.id : null, word_id: null, word: p.word, kind: "probe", step: "probe", answer: a, correct: right, level_before: null, level_after: null, island: it.island }); } catch (x) {}
-        if (right) { await saveQuest(q.row, { diamonds_earned: (q.row.diamonds_earned || 0) + 1 }); renderStats(); }
+        if (right) { await saveQuest(q.row, { diamonds_earned: (q.row.diamonds_earned || 0) + WORD_PAY }); renderStats(); }
       }
       logEvent("probe", { word: p.word, island: it.island, correct: right });
       if (q !== qq || cur() !== it) return;
@@ -4644,12 +4777,14 @@
       if (it.type === "new") { right ? s.new_right = (r.new_right || 0) + 1 : s.new_wrong = (r.new_wrong || 0) + 1; s.new_count = (r.new_count || 0) + 1; }
       else if (it.type === "test") { s.test_total = (r.test_total || 0) + 1; if (right) s.test_right = (r.test_right || 0) + 1; }
       else { right ? s.reviews_right = (r.reviews_right || 0) + 1 : s.reviews_wrong = (r.reviews_wrong || 0) + 1; }
-      if (right && !practising()) s.diamonds_earned = (r.diamonds_earned || 0) + 1;
+      // the pay, at once: 100; an old word (the old-words part, not an extra game) right on its first try with no hint: 150 more
+      const pay = right && !practising() ? WORD_PAY + (it.type === "review" && !it.extra && !hn ? OLD_PAY : 0) : 0;
+      if (pay) { s.diamonds_earned = (r.diamonds_earned || 0) + pay; (q.paid || (q.paid = {}))[w.id] = pay; }
       await saveQuest(r, s); renderStats();
     } else await lvAttempt(w, "retry", it.step, a, right, w.level, w.level, hn);
     if (q !== qq || cur() !== it) return;
     q.busy = false;
-    if (right) { showRight(w, first, it.type === "test" ? "test" : it.type === "review" ? "old" : "memory", practising() ? MEM_STAMP : GEM_STAMP); later(nextStep, first ? 1400 : 1000); }
+    if (right) { showRight(w, first, it.type === "test" ? "test" : it.type === "review" ? "old" : "memory", practising() ? MEM_STAMP : gemStamp((q.paid && q.paid[w.id]) || WORD_PAY)); later(nextStep, first ? 1400 : 1000); }
     else showMiss(w, val);
   }
   // The extra games for an old word that was not right go to the end of the old-words part, so the same word does not come straight back.
@@ -4735,14 +4870,14 @@
       W.sfx("pop"); $("toPath").onclick = () => { q = null; renderPath(); }; return;
     }
     const first = !r.completed;
-    // Diamonds: 5 for finishing (28 November, the tutor's choice: every finished level buys at least one visible piece, a door and
-    // a window or 50 bricks, also on a day with no first-try right; it was 2), 1 per word right on the first try (counted across
-    // a stop), 1 per older word right first time in the mixed round (paid at once), 5 more for an island test.
-    const scored = (r.new_right || 0) + (r.reviews_right || 0) + (r.test_right || 0);
-    const mixPaid = Math.max(0, (r.diamonds_earned || 0) - scored);
-    const earned = first ? scored + mixPaid + LEVEL_DONE + (isTest(day) ? 5 : 0) : (r.diamonds_earned || 0);
+    // Diamonds: 500 for finishing (28 November, the tutor's choice: every finished level buys at least one visible piece, a door
+    // and a window or 50 bricks, also on a day with no first-try right; x100 on 10 December), 100 per word right on the first
+    // try (counted across a stop), 150 more per old word right first time with no hint, 100 for the new-rule word, all paid at
+    // once, and 500 more for an island test (levelPay above).
+    const earned = first ? levelPay(r, day) : (r.diamonds_earned || 0);
     if (first) await reviewFinish(day);
     if (first) { await saveQuest(r, { completed: true, finished_at: new Date().toISOString(), diamonds_earned: earned }); await logEvent("quest_complete", { day, right: ok, total, minutes: Math.round((Date.now() - q.startedAt) / 6000) / 10, diamonds: earned, test: isTest(day) ? (r.test_right || 0) + "/" + (r.test_total || 0) : null }); }
+    if (first && typeof bnCheck === "function") await bnCheck();   // 4 days in a row (79-bonus.js): paid once, after this level counts for today
     if (typeof pkFill === "function") await Promise.race([pkFill(), new Promise(res => setTimeout(res, 4000))]);   // picker hook: a second level today gets its words
     const wk = W.weekStart(today()), rated = sessions.some(s => s.day >= wk && s.focus_score);
     const nl = nextLockedDay(), zi = zoneOf(day), zoneDone = isTest(day), nextZone = zoneDone && ZONES[(zi + 1) % ZONES.length];
@@ -4758,7 +4893,8 @@
     qp('<header class="pg-head"><span class="eyebrow">Level ' + day + '</span></header><div class="lv-end">' +
       '<div class="stamp lv-ok"><span>level ' + day + "</span><b>done</b><span>day " + totalDays() + "</span></div>" +
       '<h3 class="pg-title">Level ' + day + " done</h3>" +
-      '<p class="lv-gems">' + ICON("gem") + "<span>You earned " + earned + (earned === 1 ? " diamond." : " diamonds.") + "</span></p>" +
+      '<p class="lv-gems">' + ICON("gem") + "<span>You earned " + W.num(earned) + (earned === 1 ? " diamond." : " diamonds.") + "</span></p>" +
+      (typeof bnEndLine === "function" ? bnEndLine(first) : "") +   // the 4 days in a row (79-bonus.js)
       (ok ? '<p class="do">First try right: <b>' + ok + " of " + total + "</b></p>" : "") +   // never a score that reads 0
       (isTest(day) && r.test_right ? '<p class="do">Island test: <b>' + (r.test_right || 0) + " / " + (r.test_total || 0) + "</b></p>" : "") +
       (zoneDone && day < maxDay() ? '<p class="do lv-isle">' + ICON("isle") + "<span>" + W.esc(ZONES[zi].name) + " is complete! Next: " + W.esc(nextZone.name) + ".</span></p>" : "") +
@@ -4826,7 +4962,7 @@
     [/^Tap ([A-Za-z']+)\.$/, "点“$1”。"],
     [/^Ladder step (\d+)\. Back in (\d+) days?\.$/, "梯子第 $1 级。$2 天后再来。"],
     [/^Next: (Old words|New words|Island test) \((\d+)\)$/, m => "下一部分：" + { "Old words": "旧单词", "New words": "新单词", "Island test": "小岛测验" }[m[1]] + "（" + m[2] + "）"],
-    [/^You earned (\d+) diamonds?\.$/, "你得到了 $1 颗钻石。"], [/^First try right: (\d+) of (\d+)$/, "第一次就拼对：$1 / $2"],
+    [/^You earned ([\d,]+) diamonds?\.$/, "你得到了 $1 颗钻石。"], [/^First try right: (\d+) of (\d+)$/, "第一次就拼对：$1 / $2"],
     [/^Island test: (\d+) \/ (\d+)$/, "小岛测验：$1 / $2"], [/^(.+) is complete! Next: (.+)\.$/, "$1 完成了！下一站：$2。"],
     [/^Level (\d+) is open today\.$/, "第 $1 关今天已经开了。"], [/^Level (\d+) opens tomorrow\.$/, "第 $1 关明天开放。"]
   ]);
@@ -4838,10 +4974,10 @@
   //    (the word hides; he hears it and types it from memory, with the Hint button of 80-level.js). A word he has typed right
   //    from memory on an earlier day goes straight to Cover. The first Cover try is the one that counts (school_words and
   //    attempts as before). A word missed in Cover comes back once after the five, then rests until tomorrow.
-  //    The end says what he can do: "4 words ready for school." (none ready: "Good practice. More tomorrow."). 2 diamonds. One go after EVERY level of the day
+  //    The end says what he can do: "4 words ready for school." (none ready: "Good practice. More tomorrow."). 200 diamonds. One go after EVERY level of the day
   //    (the owners, 25 November): after a second level, 5 more words, not the five of the first go unless the list has no others.
   //  - the practice dictation (the day before the school's, or on the day itself if not done): on paper, as at school.
-  //    Each word said twice; he marks his own paper; the score is saved in school_tests; the missed words come back for typing; 3 diamonds.
+  //    Each word said twice; he marks his own paper; the score is saved in school_tests; the missed words come back for typing; 300 diamonds.
   //  - speech for school words is slower than anywhere else in the game (see scSay), and a "Slowly" button says it beat by beat.
   // Rows: school_words (written by the teacher page; meaning_zh: her short Chinese meaning), school_tests, quests
   // (kind "school" / "school_dictation"), attempts, events.
@@ -5275,9 +5411,9 @@
   async function scDrillEnd() {
     const R = scRun, total = R.rows.length, ok = R.rows.filter(r => R.first[r.id]).length, ready = R.rows.filter(r => R.ready[r.id]).length;
     let paid = false;
-    if (!scDrillsDone()) {   // one go after each level: 2 diamonds, paid at once (no "completed": it is not a level)
+    if (!scDrillsDone()) {   // one go after each level: 200 diamonds (2 before 10 December), paid at once (no "completed": it is not a level)
       try {
-        const { data, error } = await sb.from("quests").insert({ student_id: student.id, quest_day: null, kind: "school", started_at: new Date().toISOString(), diamonds_earned: 2 }).select().single();
+        const { data, error } = await sb.from("quests").insert({ student_id: student.id, quest_day: null, kind: "school", started_at: new Date().toISOString(), diamonds_earned: 200 }).select().single();
         if (!error && data) { quests.push(data); paid = true; } else banner("No internet? Your diamonds were not saved.");
       } catch (e) {}
       logEvent("school_drill_done", { dictation_date: R.list.date, right: ok, total, ready, missed: R.rows.filter(r => !R.first[r.id]).map(r => r.word), minutes: Math.round((Date.now() - R.startedAt) / 6000) / 10 });
@@ -5285,7 +5421,7 @@
     scLast = scReadyLine(ready);
     scOpen(scHead("School words") + '<div class="sc-mid sc-end"><div class="stamp sc-ok"><span>school</span><b>' + ICON("check") + "</b><span>today</span></div>" +
       scTitle("School words done") + '<p class="sc-score zhk">' + W.esc(scLast) + "</p>" +
-      (paid ? '<p class="sc-gems">' + ICON("gem") + "<span>You earned 2 diamonds.</span></p>" : "") +
+      (paid ? '<p class="sc-gems">' + ICON("gem") + "<span>You earned 200 diamonds.</span></p>" : "") +
       scWordList(R.rows, R.ready) +
       (ready < total ? '<p class="hint">Dot words come first tomorrow.</p>' : "") +
       '<p class="hint">' + W.esc(scWhen(R.list.date)) + "</p></div>" +
@@ -5341,8 +5477,8 @@
       scTests.push(error || !data ? row : data); if (error) banner("No internet? The score was not saved.");
     } catch (e) { scTests.push(row); }
     logEvent("school_test", { dictation_date: R.list.date, score: right.length, total, missed: row.missed, self_marked: true });
-    try {   // 3 diamonds, paid at once
-      const { data, error } = await sb.from("quests").insert({ student_id: student.id, quest_day: null, kind: "school_dictation", started_at: new Date().toISOString(), diamonds_earned: 3 }).select().single();
+    try {   // 300 diamonds (3 before 10 December), paid at once
+      const { data, error } = await sb.from("quests").insert({ student_id: student.id, quest_day: null, kind: "school_dictation", started_at: new Date().toISOString(), diamonds_earned: 300 }).select().single();
       if (!error && data) quests.push(data);
     } catch (e) {}
     // The missed words come first in the next go.
@@ -5353,7 +5489,7 @@
     const some = right.length > 0;
     scOpen(scHead("Practice dictation") + '<div class="sc-mid sc-end"><div class="stamp sc-ok"><span>dictation</span><b>' + (some ? right.length + "/" + total : ICON("check")) + "</b><span>practice</span></div>" +
       scTitle(some ? "Your score" : "Practice done") + (some ? '<p class="sc-score zhk">' + right.length + " of " + total + "</p>" : "") +
-      '<p class="sc-gems">' + ICON("gem") + "<span>You earned 3 diamonds.</span></p>" +
+      '<p class="sc-gems">' + ICON("gem") + "<span>You earned 300 diamonds.</span></p>" +
       (missed.length ? '<p class="do">Now type the words you missed. Then you are ready.</p>' : '<p class="do">All right! You are ready.</p>') + "</div>" +
       '<footer class="pg-foot sc-center">' + (missed.length ? '<button type="button" class="btn primary" id="sc-go">' + ICON("pencil") + "Type them</button>"
         : '<button type="button" class="btn primary" id="sc-home">' + ICON("home") + "Back to the outpost</button>") + "</footer>");
@@ -5392,7 +5528,7 @@
     "Not yet. Try again.": "还没对。再试一次。", "Hint": "提示", "Look at this letter.": "看看这个字母。", "Look. It hides in 3 seconds.": "看一看。3 秒后它会藏起来。",
     "School words done": "学校单词完成了", "Dot words come first tomorrow.": "有圆点的词明天先练。",
     "Good practice. More tomorrow.": "练得很好。明天再练。",
-    "You earned 2 diamonds.": "你得到了 2 颗钻石。", "You earned 3 diamonds.": "你得到了 3 颗钻石。",
+    "You earned 200 diamonds.": "你得到了 200 颗钻石。", "You earned 300 diamonds.": "你得到了 300 颗钻石。",
     "Take paper and a pencil. I say each word two times. Write it on paper.": "拿出纸和铅笔。每个词我说两遍。把它写在纸上。",
     "Like the school dictation": "和学校的听写一样", "I have paper": "我拿好纸了",
     "Listen and write": "听一听，写下来", "Listen. Write the word on your paper.": "听一听。把这个词写在纸上。", "You hear it two times.": "每个词你会听到两遍。",
@@ -5881,12 +6017,12 @@
     const r = questRow(d); return !!(r && !r.completed);
   }
 
-  // ---- five diamonds for every finished game with the monster (the tutor, 23 November) ----
+  // ---- 500 diamonds for every finished game with the monster (the tutor, 23 November: five; x100 on 10 December) ----
   // Paid once per island test, the first time it is finished (night watch or the plain test page), as their own row in
-  // quests, as the school words pay theirs: { quest_day: null, kind: "watch:<level>", diamonds_earned: 5 } and no
+  // quests, as the school words pay theirs: { quest_day: null, kind: "watch:<level>", diamonds_earned: 500 } and no
   // "completed" (that would count as a level played). The kind names the level, so a test is never paid twice, also after
   // a reload between the last word and the end page. The level's own row and its end page reckoning stay as they were.
-  const RD_GEMS = 5, rdGemKind = d => "watch:" + d;
+  const RD_GEMS = 500, rdGemKind = d => "watch:" + d;
   let rdPaying = {};
   async function rdPay(day) {
     if (!student || practising() || rdPaying[day] || quests.some(x => x.kind === rdGemKind(day))) return false;
@@ -5898,7 +6034,7 @@
       return true;
     } catch (e) { return false; } finally { rdPaying[day] = false; }
   }
-  const rdGemLine = watch => RD_GEMS + " more diamonds for the " + (watch ? "night watch." : "island test.");
+  const rdGemLine = watch => W.num(RD_GEMS) + " more diamonds for the " + (watch ? "night watch." : "island test.");
   // The level's own end page, then the two lines under its diamonds: the five more, and what opened in the shop.
   // The level's end page, with the watch's two lines under its diamonds. When a word was not right on its first try today the
   // level first asks it "One more time" (80-level.js againFirst) and comes back here afterwards: q.rdAgain keeps what the
@@ -5912,7 +6048,7 @@
     });
   }
   // After the tenth word: the sun comes up and a journal page with few words. "Go on" opens the level's own end page.
-  // The plain island test (no 3D) goes to its end page here too, after its five diamonds are paid.
+  // The plain island test (no 3D) goes to its end page here too, after its 500 diamonds are paid.
   function raidMorning() {
     if (!q || q.practice || !q.row || !isTest(q.day)) return false;
     if (!rd || rd.q !== q || !rdW()) {
@@ -5937,8 +6073,7 @@
       R.morning();
     }
     // the diamonds of this level, worked out as the end page works them out (it saves them a moment later)
-    const scored = (r.new_right || 0) + (r.reviews_right || 0) + (r.test_right || 0), mixPaid = Math.max(0, (r.diamonds_earned || 0) - scored);
-    const earned = r.completed ? (r.diamonds_earned || 0) : scored + mixPaid + LEVEL_DONE + 5;   // what the end page will pay (80-level.js)
+    const earned = r.completed ? (r.diamonds_earned || 0) : levelPay(r, q.day);   // what the end page will pay (80-level.js)
     let back = Object.keys(rd.out).filter(id => rd.out[id] !== "home").map(id => byId(id)).filter(Boolean);
     if (!back.length) back = rd.ids.filter(id => q.results[id] === false).map(id => byId(id)).filter(Boolean);
     const lay = $("rdLayer"); if (lay) lay.innerHTML = "";
@@ -5947,7 +6082,7 @@
       '<h3 class="pg-title">Morning</h3>' +
       '<div class="rd-bar">' + rdPips("ink") + '<p class="zhk">' + (home ? home + " of " + rd.total + " sent home" : "A long night. More tomorrow.") + "</p></div>" +
       '<div class="rd-cols"><div>' +
-      '<p class="rd-gem">' + ICON("gem") + '<b class="nozh">+' + earned + "</b></p>" +
+      '<p class="rd-gem">' + ICON("gem") + '<b class="nozh">+' + W.num(earned) + "</b></p>" +
       (first ? '<p class="rd-more">' + ICON("gem") + '<span class="zhk">' + rdGemLine(true) + "</span></p>" : "") +
       (prize ? '<p class="rd-more rd-prize">' + bdThing(prize.id) + '<span class="zhk">New in the shop: ' + W.esc(prize.name) + ".</span></p>" : "") +
       (back.length ? '<p class="eyebrow">Back tomorrow</p><div class="rd-words nozh">' + back.map(w => "<span>" + W.esc(w.word) + "</span>").join("") + "</div>" : "") +
@@ -5972,7 +6107,7 @@
 
   if (ZH) ZH.add({
     "It waits": "它在等", "Morning": "天亮了", "Back tomorrow": "明天回来", "New: a watch-fire": "新东西：守夜火盆",
-    "5 more diamonds for the night watch.": "守夜奖励：再加 5 颗钻石。", "5 more diamonds for the island test.": "小岛测验奖励：再加 5 颗钻石。"
+    "500 more diamonds for the night watch.": "守夜奖励：再加 500 颗钻石。", "500 more diamonds for the island test.": "小岛测验奖励：再加 500 颗钻石。"
   }, [
     [/^New in the shop: (.+)\.$/, m => "商店里的新东西：" + ((PRIZES.find(p => p.name === m[1]) || {}).zh || m[1]) + "。"],
     [/^Your turn · Word (\d+) of (\d+)$/, "轮到你了 · 第 $1 个词，共 $2 个"], [/^Word (\d+) of (\d+)$/, "第 $1 个词，共 $2 个"],
@@ -6083,7 +6218,7 @@
   // While it is on: nothing is added (pkRun), no level he has not started opens (dayState "paused", 00-core.js), and his old
   // words that are due can still be done, WITHOUT a lesson: a quests row with no level (kind "old", like the school rows), so
   // no level is finished and his next level stays exactly where it was. The old words move on the ladder as in a level
-  // (80-level.js checkSpelling) and count toward today's limit (checksToday); a right first try pays one diamond as usual.
+  // (80-level.js checkSpelling) and count toward today's limit (checksToday); a right first try pays as usual (100, and 150 more with no hint).
   // The map's slip for the waiting level carries the button (40-map.js); the end page is pkOldEnd (two lines in 80-level.js
   // marked "pause hook").
   const PK_PAUSE_LINE = "No new words today. Old words only.";
@@ -6111,7 +6246,7 @@
     qp('<header class="pg-head"><span class="eyebrow">Old words</span></header><div class="lv-end">' +
       '<div class="stamp lv-ok"><span class="nozh">old words</span><b>' + ICON("check") + "</b><span>done</span></div>" +
       '<h3 class="pg-title">Old words done.</h3>' +
-      (got ? '<p class="lv-gems">' + ICON("gem") + "<span>You earned " + got + (got === 1 ? " diamond." : " diamonds.") + "</span></p>" : "") +
+      (got ? '<p class="lv-gems">' + ICON("gem") + "<span>You earned " + W.num(got) + (got === 1 ? " diamond." : " diamonds.") + "</span></p>" : "") +
       (ok ? '<p class="do">First try right: <b>' + ok + " of " + total + "</b></p>" : "") +   // never a score that reads 0
       '<div class="lv-hints"><p class="hint">' + PK_PAUSE_LINE + '</p><p class="hint">Some words come back tomorrow.</p></div>' +
       '<footer class="pg-foot lv-mid"><button type="button" class="btn primary" id="toWorld">' + ICON("home") + "Back to the outpost</button>" +
@@ -6147,7 +6282,7 @@
         let r = T().quests.find(x => x.quest_day === d);
         if (r && r.completed) { if (r.finished_at && W.dkey(new Date(r.finished_at)) === dayKey(0)) r.finished_at = iso(1); continue; }   // not today: at most two levels a day
         const n = back++, k = dayKey(n);
-        if (!r) { r = { id: "ts-q" + d, student_id: s.id, quest_day: d, started_at: iso(n), diamonds_earned: 4, new_right: 2, new_wrong: 0, reviews_right: 0, reviews_wrong: 0, test_right: 0, test_total: 0 }; T().quests.push(r); }
+        if (!r) { r = { id: "ts-q" + d, student_id: s.id, quest_day: d, started_at: iso(n), diamonds_earned: 400, new_right: 2, new_wrong: 0, reviews_right: 0, reviews_wrong: 0, test_right: 0, test_total: 0 }; T().quests.push(r); }
         r.completed = true; r.finished_at = iso(n); r.started_at = r.started_at || iso(n);
         if (!T().sessions.some(x => x.student_id === s.id && x.day === k)) T().sessions.push({ id: "ts-s" + d, student_id: s.id, day: k, mail_opened_at: iso(n), created_at: iso(n) });
         T().words.filter(w => w.quest_day === d).forEach(w => { if (!(w.level > 0)) { w.level = 2; w.introduced_on = k; } w.last_seen = w.last_seen || k; });
@@ -6190,7 +6325,7 @@
       if (T().words.some(w => w.quest_day === cur)) {
         finishBefore(cur);
         let r = T().quests.find(x => x.quest_day === cur);
-        if (!r) { r = { id: "ts-q" + cur, student_id: s.id, quest_day: cur, started_at: iso(0), diamonds_earned: 4, new_right: 2, new_wrong: 0, reviews_right: 0, reviews_wrong: 0, test_right: 0, test_total: 0 }; T().quests.push(r); }
+        if (!r) { r = { id: "ts-q" + cur, student_id: s.id, quest_day: cur, started_at: iso(0), diamonds_earned: 400, new_right: 2, new_wrong: 0, reviews_right: 0, reviews_wrong: 0, test_right: 0, test_total: 0 }; T().quests.push(r); }
         r.completed = true; r.finished_at = iso(0);
         T().words.filter(w => w.quest_day === cur).forEach(w => { if (!(w.level > 0)) { w.level = 1; w.introduced_on = dayKey(0); w.last_seen = dayKey(0); w.due = W.addDays(dayKey(0), 1); } });
       }
@@ -6207,7 +6342,7 @@
           if (!T().school_tests.some(x => x.student_id === s.id && x.dictation_date === date))
             T().school_tests.push({ id: "ts-st-" + Date.now(), student_id: s.id, dictation_date: date, taken_on: t, score: n, total: n, missed: [], self_marked: true });
         } else if (!T().quests.some(x => x.kind === "school" && x.started_at && W.dkey(new Date(x.started_at)) === t)) {
-          T().quests.push({ id: "ts-sc-" + Date.now(), student_id: s.id, quest_day: null, kind: "school", started_at: iso(0), diamonds_earned: 2 });
+          T().quests.push({ id: "ts-sc-" + Date.now(), student_id: s.id, quest_day: null, kind: "school", started_at: iso(0), diamonds_earned: 200 });
         }
       }
       // The story page of every level finished today counts as read (the story is the last part of the task, 55-story).
@@ -6219,7 +6354,7 @@
       mailRead(); go("");
     }
     function diamonds50() {
-      T().quests.push({ id: "ts-gift-" + Date.now(), student_id: me().id, quest_day: null, kind: "tester", completed: false, started_at: iso(0), diamonds_earned: 50 });
+      T().quests.push({ id: "ts-gift-" + Date.now(), student_id: me().id, quest_day: null, kind: "tester", completed: false, started_at: iso(0), diamonds_earned: 5000 });
       go("");
     }
     // Go to a level of his choice (25 November: "skipping to specific levels"): every level before it counts as finished on
@@ -6249,7 +6384,7 @@
     }
     const list = $("menuList"), head = document.createElement("p");
     head.className = "ts-head"; head.textContent = "Tester (test version only)"; list.appendChild(head);
-    [["Go to the island test", islandTest], ["Finish today's task", finishTask], ["Give 50 diamonds", diamonds50],
+    [["Go to the island test", islandTest], ["Finish today's task", finishTask], ["Give 5,000 diamonds", diamonds50],
       ["In a level: skip this page", () => skip(false)], ["In a level: skip to next part", () => skip(true)]].forEach(([label, fn]) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "ts-item"; b.textContent = label;
       b.onclick = () => { try { fn(); } catch (e) { console.warn(e); banner("That shortcut did not work."); } };
@@ -6378,7 +6513,7 @@
     let r = quests.find(x => x.quest_day === d);
     if (r) { const u = await sb.from("quests").update(done).eq("id", r.id).eq("student_id", sid); if (u.error) throw u.error; Object.assign(r, done); }
     else {
-      const ins = await sb.from("quests").insert(Object.assign({ student_id: sid, quest_day: d, diamonds_earned: 4, new_right: 2, new_wrong: 0 }, done)).select().single();
+      const ins = await sb.from("quests").insert(Object.assign({ student_id: sid, quest_day: d, diamonds_earned: 400, new_right: 2, new_wrong: 0 }, done)).select().single();
       if (ins.error) throw ins.error; quests.push(ins.data);
     }
     if (!sessions.some(x => x.day === k)) {
@@ -6434,7 +6569,7 @@
       const done = { completed: true, finished_at: now };
       let r = quests.find(x => x.quest_day === cur);
       if (r) { const u = await sb.from("quests").update(done).eq("id", r.id).eq("student_id", sid); if (u.error) throw u.error; Object.assign(r, done); }
-      else { const ins = await sb.from("quests").insert(Object.assign({ student_id: sid, quest_day: cur, started_at: now, diamonds_earned: 4, new_right: 2, new_wrong: 0 }, done)).select().single(); if (ins.error) throw ins.error; quests.push(ins.data); }
+      else { const ins = await sb.from("quests").insert(Object.assign({ student_id: sid, quest_day: cur, started_at: now, diamonds_earned: 400, new_right: 2, new_wrong: 0 }, done)).select().single(); if (ins.error) throw ins.error; quests.push(ins.data); }
       const fresh = dayWords(cur).filter(w => !(w.level > 0)).map(w => w.id);
       if (fresh.length) { const u = await sb.from("words").update({ level: 1, introduced_on: t, last_seen: t, due: W.addDays(t, 1) }).in("id", fresh).eq("student_id", sid); if (u.error) throw u.error; }
     }
@@ -6448,7 +6583,7 @@
         const st = await sb.from("school_tests").select("*").eq("student_id", sid).eq("dictation_date", date); if (st.error) throw st.error;
         if (!(st.data || []).length) { const r = await sb.from("school_tests").insert({ student_id: sid, dictation_date: date, taken_on: t, score: n, total: n, missed: [], self_marked: true }); if (r.error) throw r.error; }
       } else if (!quests.some(x => x.kind === "school" && x.started_at && W.dkey(new Date(x.started_at)) === t)) {
-        const r = await sb.from("quests").insert({ student_id: sid, quest_day: null, kind: "school", started_at: now, diamonds_earned: 2 }); if (r.error) throw r.error;
+        const r = await sb.from("quests").insert({ student_id: sid, quest_day: null, kind: "school", started_at: now, diamonds_earned: 200 }); if (r.error) throw r.error;
       }
     }
     // the story page of every level finished today counts as read (55-story)
@@ -6463,9 +6598,9 @@
     return true;
   }
   async function taDiamonds() {
-    const r = await sb.from("quests").insert({ student_id: student.id, quest_day: null, kind: "tester", completed: false, started_at: new Date().toISOString(), diamonds_earned: 50 });
-    if (r.error) return taFail("Give 50 diamonds", r.error);
-    await taReload("50 diamonds given.");
+    const r = await sb.from("quests").insert({ student_id: student.id, quest_day: null, kind: "tester", completed: false, started_at: new Date().toISOString(), diamonds_earned: 5000 });
+    if (r.error) return taFail("Give 5,000 diamonds", r.error);
+    await taReload("5,000 diamonds given.");
     return true;
   }
   // "Reset free play" (36-sleep.js keeps the clock in today's session: play_used, asleep_at; and "two more minutes" was
@@ -6567,7 +6702,7 @@
     ["Pretend it is tomorrow", taTool("Pretend it is tomorrow", taTomorrow)],
     ["Go to the island test", taTool("Go to the island test", taIsland)],
     ["Finish today's task", taTool("Finish today's task", taFinishTask)],
-    ["Give 50 diamonds", taTool("Give 50 diamonds", taDiamonds)],
+    ["Give 5,000 diamonds", taTool("Give 5,000 diamonds", taDiamonds)],
     ["Reset free play", taTool("Reset free play", taResetPlay)],
     ["In a level: skip this page", taTool("Skip", async () => taSkip(false))],
     ["In a level: skip to the next part", taTool("Skip", async () => taSkip(true))],
@@ -6631,7 +6766,7 @@
     renderToday();
     const hdDia = diamonds(); if (hdDiaSeen !== null && hdDia > hdDiaSeen) setTimeout(() => W.sfx("diamond"), 380); hdDiaSeen = student ? hdDia : null;
     const stars = words.filter(w => w.level >= W.DIAMOND).length;   // star words: right on the first try at the 14-day meeting
-    $("sBlocks").textContent = hdDia; $("sDia").textContent = stars;
+    $("sBlocks").textContent = W.num(hdDia); $("sDia").textContent = stars;   // 1,200: diamonds are big numbers since 10 December
     { const c = $("sDia").closest(".count"); if (c) c.hidden = !stars; }   // the star shows from his first star word on
     { const c = $("sBlocks").closest(".count"); if (c) c.hidden = !hdDia; }   // the diamond counter shows from his first diamond on (never a 0)
   }

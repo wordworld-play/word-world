@@ -190,7 +190,7 @@
       const starts = items.filter(x => x.e && x.e.type === "quest_start");
       const from = starts[0] ? starts[0].t : items.length ? items[0].t : null;
       if (from != null && isFinite(from)) sub.push("started " + clock(new Date(from).toISOString()));
-      if (qr && qr.completed && ld(qr.finished_at) === day) sub.push("finished " + clock(qr.finished_at) + (qr.diamonds_earned ? ", " + many(qr.diamonds_earned, "diamond") + " earned" : ""));
+      if (qr && qr.completed && ld(qr.finished_at) === day) sub.push("finished " + clock(qr.finished_at) + (qr.diamonds_earned ? ", " + st.W.num(qr.diamonds_earned) + (qr.diamonds_earned === 1 ? " diamond" : " diamonds") + " earned" : ""));
       else if (qr && qr.completed) sub.push("finished on an earlier day");
       else sub.push("not finished yet");
       const stops = items.filter(x => x.e && x.e.type === "quest_pause").length;

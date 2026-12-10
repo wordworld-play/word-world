@@ -61,6 +61,8 @@
   W.fmtTime = iso => { if (!iso) return ""; const d = new Date(iso); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
 
   W.esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // A whole number with a comma every three digits (1,200; 10,000): diamonds are 100 times bigger since 10 December.
+  W.num = n => { n = Math.round(+n || 0); return (n < 0 ? "-" : "") + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
   W.plain = w => String(w || "").toLowerCase().replace(/[^a-z]/g, "");
   // Comparing what he typed with a word: capital letters never count, apostrophes always do ("dont" is not "don't").
   W.key = w => String(w || "").toLowerCase().replace(/[\u2018\u2019`\u00b4]/g, "'").replace(/[^a-z']/g, "");
