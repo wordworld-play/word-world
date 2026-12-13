@@ -11,27 +11,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Word World">
 <meta name="theme-color" content="#2a1b2c">
-<link rel="stylesheet" href="fonts.css?v=202612101428">
-<link rel="stylesheet" href="ui.css?v=202612101428">
+<link rel="stylesheet" href="fonts.css?v=202612131615">
+<link rel="stylesheet" href="ui.css?v=202612131615">
 <!-- Backend. On claude.ai these two files stand in for the database (progress stays in this browser).
      On the real site, load supabase-js and config.js here instead. -->
-<script src="bank.js?v=202612101428"></script>
-<script src="probes.js?v=202612101428"></script>
-<script src="rude.js?v=202612101428"></script>
-<script src="vendor/supabase.js?v=202612101428"></script>
-<script src="config.js?v=202612101428"></script>
-<script src="common.js?v=202612101428"></script>
-<script src="zh.js?v=202612101428"></script>
-<script src="audio.js?v=202612101428"></script>
-<script src="patterns.js?v=202612101428"></script>
-<script src="pool.js?v=202612101428"></script>
-<script src="first.js?v=202612101428"></script>
-<script src="picker.js?v=202612101428"></script>
-<script src="img/words/pics.js?v=202612101428"></script>
-<script src="img/school/pics.js?v=202612101428"></script>
-<script src="story.js?v=202612101428"></script>
-<script src="pairs.js?v=202612101428"></script>
-<script src="voice.js?v=202612101428"></script>
+<script src="bank.js?v=202612131615"></script>
+<script src="probes.js?v=202612131615"></script>
+<script src="rude.js?v=202612131615"></script>
+<script src="vendor/supabase.js?v=202612131615"></script>
+<script src="config.js?v=202612131615"></script>
+<script src="common.js?v=202612131615"></script>
+<script src="zh.js?v=202612131615"></script>
+<script src="audio.js?v=202612131615"></script>
+<script src="patterns.js?v=202612131615"></script>
+<script src="pool.js?v=202612131615"></script>
+<script src="first.js?v=202612131615"></script>
+<script src="picker.js?v=202612131615"></script>
+<script src="img/words/pics.js?v=202612131615"></script>
+<script src="img/school/pics.js?v=202612131615"></script>
+<script src="story.js?v=202612131615"></script>
+<script src="pairs.js?v=202612131615"></script>
+<script src="voice.js?v=202612131615"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -141,17 +141,17 @@
   <div id="full" class="modal full" hidden><div class="journal"><div class="cover"></div><article class="page paper modal-card"><button type="button" class="pgclose" id="fullClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div id="fullBody"></div></article></div></div>
 </div>
 
-<script src="vendor/three.min.js?v=202612101428"></script>
-<script src="vendor/GLTFLoader.js?v=202612101428"></script>
-<script src="models/hero.js?v=202612101428"></script>
-<script src="models/heroidle.js?v=202612101428"></script>
-<script src="models/tower.js?v=202612101428"></script>
-<script src="models/pod.js?v=202612101428"></script>
-<script src="models/tree.js?v=202612101428"></script>
-<script src="models/watchfire.js?v=202612101428"></script><!-- night watch (raid team): the watch-fire he owns -->
-<script src="world3d.js?v=202612101428"></script>
-<script src="orbit3d.js?v=202612101428"></script>
-<script src="raid3d.js?v=202612101428"></script><!-- night watch (raid team): the island test as a watch at the gate -->
+<script src="vendor/three.min.js?v=202612131615"></script>
+<script src="vendor/GLTFLoader.js?v=202612131615"></script>
+<script src="models/hero.js?v=202612131615"></script>
+<script src="models/heroidle.js?v=202612131615"></script>
+<script src="models/tower.js?v=202612131615"></script>
+<script src="models/pod.js?v=202612131615"></script>
+<script src="models/tree.js?v=202612131615"></script>
+<script src="models/watchfire.js?v=202612131615"></script><!-- night watch (raid team): the watch-fire he owns -->
+<script src="world3d.js?v=202612131615"></script>
+<script src="orbit3d.js?v=202612131615"></script>
+<script src="raid3d.js?v=202612131615"></script><!-- night watch (raid team): the island test as a watch at the gate -->
 <script>
 (function () {
   const W = window.WT, $ = id => document.getElementById(id);
@@ -4497,7 +4497,9 @@
     if (!tl.got && !tl.said) { tl.said = true; sayLine(s); }   // he hears the whole sentence once, then puts its words in order
     Guide.step("sentence");
   }
-  // After the tiles: the sentence stays on the page; he types it. Only "Skip" leaves without it (logged).
+  // After the tiles: the sentence stays on the page; he types it. There is no way on without it (the tutor, 13 December:
+  // "never let him skip in the game when he is required to type the sentence"; from 11 to 13 December he skipped every one).
+  // A miss marks the first letter that is off, so he can always finish it.
   function renderCopy(w, s) {
     const k = w.word, cp = q.tl.copy;
     qp(head() + title("Copy the sentence", "<b>Copy</b> the sentence.") +
@@ -4505,11 +4507,21 @@
       '<form class="answer lv-copy" id="cf" autocomplete="off"><label class="line lv-long" id="ansLine">' + ICON("pencil") +
       '<input type="text" id="copy" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="copy the sentence here" aria-label="Copy the sentence"></label>' +
       '<button type="submit" class="btn primary" id="check">Check</button></form><p class="fb" id="fb" aria-live="polite"></p>' +
-      '<footer class="pg-foot"><span class="grow"></span><button type="button" class="btn quiet" id="skip">Skip</button></footer>');
+      '<footer class="pg-foot"><span class="grow"></span></footer>');
     $("lvSay").onclick = () => { sayLine(s); $("copy").focus(); };
     // He has to type it (the tutor, 23 November): nothing can be pasted or dropped into the line, and the sentence above
     // cannot be selected or copied.
-    ["paste", "drop"].forEach(ev => $("copy").addEventListener(ev, e => { e.preventDefault(); $("fb").className = "fb"; $("fb").textContent = "Type it, letter by letter."; }));
+    // Also (13 December, "he should not be able to copy and paste"): any text put in at once (the iPad's paste or drop through
+    // beforeinput, a word from the suggestion bar, dictation) is undone; only typing grows the line, one or two letters at a time.
+    const typeIt = () => { $("fb").className = "fb"; $("fb").textContent = "Type it, letter by letter."; };
+    ["paste", "drop"].forEach(ev => $("copy").addEventListener(ev, e => { e.preventDefault(); typeIt(); }));
+    $("copy").addEventListener("beforeinput", e => { if (/^insertFrom|^insertReplacementText$/.test(e.inputType || "")) { e.preventDefault(); typeIt(); } });
+    let cpPrev = "";
+    $("copy").addEventListener("input", e => {
+      const v = e.target.value;
+      if (v.length - cpPrev.length > 2) { const at = Math.max(0, Math.min(cpPrev.length, (e.target.selectionStart || 0))); e.target.value = cpPrev; try { e.target.setSelectionRange(at, at); } catch (x) {} typeIt(); return; }
+      cpPrev = v;
+    });
     ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach(ev => $("tlBuilt").addEventListener(ev, e => e.preventDefault()));
     $("copy").oninput = () => { if (!$("ansLine").classList.contains("bad")) return; $("ansLine").classList.remove("bad"); $("fb").className = "fb"; $("fb").textContent = ""; $("tlBuilt").innerHTML = copyHtml(s, -1); };
     $("cf").onsubmit = e => {
@@ -4521,11 +4533,10 @@
         inp.focus(); if (copyNorm(inp.value) === inp.value) { const at = Math.min(r.at, inp.value.length); inp.setSelectionRange(at, at); }
         return;
       }
-      cp.done = true; inp.readOnly = true; $("check").disabled = true; $("skip").hidden = true;
+      cp.done = true; inp.readOnly = true; $("check").disabled = true;
       $("ansLine").classList.add("good"); $("fb").className = "fb good"; $("fb").innerHTML = ICON("check") + "Yes! You copied it.";
       W.sfx("right"); logEvent("sentence_copied", { word: k, misses: cp.misses }); sentMark(w, "done"); later(nextStep, 1000);
     };
-    $("skip").onclick = () => { if (cp.done) return; logEvent("sentence_skipped", { word: k, at: "copy", misses: cp.misses }); sentMark(w, "done"); nextStep(); };
     // The sentence itself is read aloud when the page opens. Orbit's "Copy the sentence." is shown, not said: the tutor heard
     // only his line (23 November), because it took the voice before the sentence had started.
     sayLine(s); $("copy").focus();
