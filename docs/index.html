@@ -11,27 +11,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Word World">
 <meta name="theme-color" content="#2a1b2c">
-<link rel="stylesheet" href="fonts.css?v=202612131640">
-<link rel="stylesheet" href="ui.css?v=202612131640">
+<link rel="stylesheet" href="fonts.css?v=202612131743">
+<link rel="stylesheet" href="ui.css?v=202612131743">
 <!-- Backend. On claude.ai these two files stand in for the database (progress stays in this browser).
      On the real site, load supabase-js and config.js here instead. -->
-<script src="bank.js?v=202612131640"></script>
-<script src="probes.js?v=202612131640"></script>
-<script src="rude.js?v=202612131640"></script>
-<script src="vendor/supabase.js?v=202612131640"></script>
-<script src="config.js?v=202612131640"></script>
-<script src="common.js?v=202612131640"></script>
-<script src="zh.js?v=202612131640"></script>
-<script src="audio.js?v=202612131640"></script>
-<script src="patterns.js?v=202612131640"></script>
-<script src="pool.js?v=202612131640"></script>
-<script src="first.js?v=202612131640"></script>
-<script src="picker.js?v=202612131640"></script>
-<script src="img/words/pics.js?v=202612131640"></script>
-<script src="img/school/pics.js?v=202612131640"></script>
-<script src="story.js?v=202612131640"></script>
-<script src="pairs.js?v=202612131640"></script>
-<script src="voice.js?v=202612131640"></script>
+<script src="bank.js?v=202612131743"></script>
+<script src="probes.js?v=202612131743"></script>
+<script src="rude.js?v=202612131743"></script>
+<script src="vendor/supabase.js?v=202612131743"></script>
+<script src="config.js?v=202612131743"></script>
+<script src="common.js?v=202612131743"></script>
+<script src="zh.js?v=202612131743"></script>
+<script src="audio.js?v=202612131743"></script>
+<script src="patterns.js?v=202612131743"></script>
+<script src="pool.js?v=202612131743"></script>
+<script src="first.js?v=202612131743"></script>
+<script src="picker.js?v=202612131743"></script>
+<script src="img/words/pics.js?v=202612131743"></script>
+<script src="img/school/pics.js?v=202612131743"></script>
+<script src="story.js?v=202612131743"></script>
+<script src="pairs.js?v=202612131743"></script>
+<script src="voice.js?v=202612131743"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -141,17 +141,17 @@
   <div id="full" class="modal full" hidden><div class="journal"><div class="cover"></div><article class="page paper modal-card"><button type="button" class="pgclose" id="fullClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div id="fullBody"></div></article></div></div>
 </div>
 
-<script src="vendor/three.min.js?v=202612131640"></script>
-<script src="vendor/GLTFLoader.js?v=202612131640"></script>
-<script src="models/hero.js?v=202612131640"></script>
-<script src="models/heroidle.js?v=202612131640"></script>
-<script src="models/tower.js?v=202612131640"></script>
-<script src="models/pod.js?v=202612131640"></script>
-<script src="models/tree.js?v=202612131640"></script>
-<script src="models/watchfire.js?v=202612131640"></script><!-- night watch (raid team): the watch-fire he owns -->
-<script src="world3d.js?v=202612131640"></script>
-<script src="orbit3d.js?v=202612131640"></script>
-<script src="raid3d.js?v=202612131640"></script><!-- night watch (raid team): the island test as a watch at the gate -->
+<script src="vendor/three.min.js?v=202612131743"></script>
+<script src="vendor/GLTFLoader.js?v=202612131743"></script>
+<script src="models/hero.js?v=202612131743"></script>
+<script src="models/heroidle.js?v=202612131743"></script>
+<script src="models/tower.js?v=202612131743"></script>
+<script src="models/pod.js?v=202612131743"></script>
+<script src="models/tree.js?v=202612131743"></script>
+<script src="models/watchfire.js?v=202612131743"></script><!-- night watch (raid team): the watch-fire he owns -->
+<script src="world3d.js?v=202612131743"></script>
+<script src="orbit3d.js?v=202612131743"></script>
+<script src="raid3d.js?v=202612131743"></script><!-- night watch (raid team): the island test as a watch at the gate -->
 <script>
 (function () {
   const W = window.WT, $ = id => document.getElementById(id);
@@ -4654,9 +4654,15 @@
       (a.data || []).forEach(x => { avoid.add(W.key(x.word)); if (questId && x.quest_id === questId) by[W.key(x.word)] = by[W.key(x.word)] || !!x.correct; });
       prev = { n: Object.keys(by).length, right: Object.values(by).filter(Boolean).length };
     } catch (e) { return none; }
-    if (prev.n >= QUICK_N) return none;
-    return { items: quickList(QUICK_N - prev.n, avoid).map(w => ({ w, type: "quick", step: "quick", part: "quick" })), prev };
+    // a missed word he left before typing it right (Stop here, or the game closed): it comes first again (13 December)
+    const pend = qkPending(questId), back = pend ? [{ w: pend, type: "quick", step: "quick", part: "quick", retype: true }] : [];
+    if (prev.n >= QUICK_N) return { items: back, prev };
+    return { items: back.concat(quickList(QUICK_N - prev.n, avoid).map(w => ({ w, type: "quick", step: "quick", part: "quick" }))), prev };
   }
+  // the missed quick-check word waiting to be typed right, kept on his device per level until he has typed it
+  const qkPendKey = id => "ww.qkRetype." + (student ? student.id : "") + "." + (id || "");
+  function qkPending(id) { try { const v = JSON.parse(localStorage.getItem(qkPendKey(id)) || "null"); return v && v.word ? v : null; } catch (e) { return null; } }
+  function qkPendSet(id, w) { try { if (w) localStorage.setItem(qkPendKey(id), JSON.stringify({ id: null, word: w.word, chunks: w.chunks, meaning_en: w.meaning_en || "", meaning_zh: w.meaning_zh || "", picture: "" })); else localStorage.removeItem(qkPendKey(id)); } catch (e) {} }
   // The waiting list must not grow without end (the lead, 25 November): while 4 or more of his words wait for a lesson
   // (level 0, no level of their own: the quick check's words), a quick-check word he does not know is NOT made his; it stays
   // in the pool and may come in a later quick check. He sees nothing different.
@@ -4664,8 +4670,8 @@
   const quickWaiting = () => words.filter(w => w.level === 0 && !w.quest_day && w.approved !== false).length;
   const quickWaitFull = () => quickWaiting() >= QUICK_WAIT_MAX;
   function renderQuick(it) {
-    const w = it.w, k = w.word, list = q.items.filter(x => x.part === "quick"), pv = q.quickPrev || { n: 0 };
-    const no = pv.n + list.indexOf(it) + 1, of = pv.n + list.length;
+    const w = it.w, k = w.word, list = q.items.filter(x => x.part === "quick" && !x.retype), pv = q.quickPrev || { n: 0 };
+    const no = it.retype ? Math.max(1, pv.n) : pv.n + list.indexOf(it) + 1, of = pv.n + list.length;
     qp(head() + title("Quick check", "<b>Listen.</b> <b>Type</b> the word.") +
       '<div class="clue lv-qk"><p class="kind">' + ICON("speaker") + "Word " + no + " of " + of + "</p>" +
       '<div class="lv-cue lv-qkcue">' + (hasPic(w) ? picHtml(w, "lv-pic") : "") + '<p class="lv-zbig nozh" lang="zh-Hans">' + W.esc(w.meaning_zh) + "</p>" + soundBtn() + "</div></div>" +
@@ -4681,6 +4687,7 @@
     $("ans").addEventListener("input", () => { if (it.hint) it.hint.last = $("ans").value; });
     $("lv-hintBtn").hidden = !!it.done || it.hint.n >= HINT_MAX;
     wireAnswer(v => checkQuick(v));
+    if (it.retype) { it.done = true; lvHint() && lvHint().right(); $("lv-hintBtn").hidden = true; return quickRetype(it, ""); }   // back after a stop: type it right first
     W.speak(k);
     if (!q.quickSaid) { q.quickSaid = true; Guide.text("Quick check. Type the words you know.", "快速检查。把你会的词打出来。"); }
   }
@@ -4689,6 +4696,7 @@
     const w = it.w, a = norm(val); if (!a) return;
     const hints = it.hint ? it.hint.n : 0, right = a === W.key(w.word), known = right && !hints, qq = q;
     it.done = true; q.busy = true;
+    if (!right && !q.practice && q.row) qkPendSet(q.row.id, w);   // kept before anything is saved: a stop now still brings it back
     $("ans").readOnly = true; $("ans").placeholder = ""; $("check").disabled = true;
     const h = lvHint(); if (h) h.right();   // the Hint button and the hint lines go
     // his: added by the database (waiting, level 0); one right with no Hint then moves to the last ladder step, back in 14 days
@@ -4720,9 +4728,13 @@
       return;
     }
     W.sfx("notyet"); $("ansLine").classList.add("bad");
+    quickRetype(it, a);
+  }
+  function quickRetype(it, a) {
+    const w = it.w, qq = q, f = $("fb");
     f.className = "fb"; f.textContent = "Not yet. Look. Type it.";
     const groups = hintGroups(w.word, w.chunks), sh = $("qkShow");
-    sh.innerHTML = rescueWordHtml(groups, true, firstDiff(a, w.word)); sh.hidden = false;
+    sh.innerHTML = rescueWordHtml(groups, true, a ? firstDiff(a, w.word) : -1); sh.hidden = false;
     W.speak(w.word, { slow: true });
     // He types it right before he goes on (the tutor, 13 December: "he is supposed to get it right before able to proceed to
     // the next item, he cannot skip any of the steps"). The first try alone still decides known / waiting (her 23 November
@@ -4739,6 +4751,7 @@
         W.sfx("right"); f.className = "fb good"; f.innerHTML = ICON("check") + "Yes! Now you have it.";
         sh.innerHTML = rescueWordHtml(groups, true, -1);
         logEvent("quick_retyped", { word: w.word, misses: rt.misses });
+        if (qq.row) qkPendSet(qq.row.id, null);
         later(() => { if (cur() === it && q === qq) nextStep(); }, 1200);
         return;
       }
