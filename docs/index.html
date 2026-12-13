@@ -11,27 +11,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Word World">
 <meta name="theme-color" content="#2a1b2c">
-<link rel="stylesheet" href="fonts.css?v=202612131615">
-<link rel="stylesheet" href="ui.css?v=202612131615">
+<link rel="stylesheet" href="fonts.css?v=202612131640">
+<link rel="stylesheet" href="ui.css?v=202612131640">
 <!-- Backend. On claude.ai these two files stand in for the database (progress stays in this browser).
      On the real site, load supabase-js and config.js here instead. -->
-<script src="bank.js?v=202612131615"></script>
-<script src="probes.js?v=202612131615"></script>
-<script src="rude.js?v=202612131615"></script>
-<script src="vendor/supabase.js?v=202612131615"></script>
-<script src="config.js?v=202612131615"></script>
-<script src="common.js?v=202612131615"></script>
-<script src="zh.js?v=202612131615"></script>
-<script src="audio.js?v=202612131615"></script>
-<script src="patterns.js?v=202612131615"></script>
-<script src="pool.js?v=202612131615"></script>
-<script src="first.js?v=202612131615"></script>
-<script src="picker.js?v=202612131615"></script>
-<script src="img/words/pics.js?v=202612131615"></script>
-<script src="img/school/pics.js?v=202612131615"></script>
-<script src="story.js?v=202612131615"></script>
-<script src="pairs.js?v=202612131615"></script>
-<script src="voice.js?v=202612131615"></script>
+<script src="bank.js?v=202612131640"></script>
+<script src="probes.js?v=202612131640"></script>
+<script src="rude.js?v=202612131640"></script>
+<script src="vendor/supabase.js?v=202612131640"></script>
+<script src="config.js?v=202612131640"></script>
+<script src="common.js?v=202612131640"></script>
+<script src="zh.js?v=202612131640"></script>
+<script src="audio.js?v=202612131640"></script>
+<script src="patterns.js?v=202612131640"></script>
+<script src="pool.js?v=202612131640"></script>
+<script src="first.js?v=202612131640"></script>
+<script src="picker.js?v=202612131640"></script>
+<script src="img/words/pics.js?v=202612131640"></script>
+<script src="img/school/pics.js?v=202612131640"></script>
+<script src="story.js?v=202612131640"></script>
+<script src="pairs.js?v=202612131640"></script>
+<script src="voice.js?v=202612131640"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -141,17 +141,17 @@
   <div id="full" class="modal full" hidden><div class="journal"><div class="cover"></div><article class="page paper modal-card"><button type="button" class="pgclose" id="fullClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div id="fullBody"></div></article></div></div>
 </div>
 
-<script src="vendor/three.min.js?v=202612131615"></script>
-<script src="vendor/GLTFLoader.js?v=202612131615"></script>
-<script src="models/hero.js?v=202612131615"></script>
-<script src="models/heroidle.js?v=202612131615"></script>
-<script src="models/tower.js?v=202612131615"></script>
-<script src="models/pod.js?v=202612131615"></script>
-<script src="models/tree.js?v=202612131615"></script>
-<script src="models/watchfire.js?v=202612131615"></script><!-- night watch (raid team): the watch-fire he owns -->
-<script src="world3d.js?v=202612131615"></script>
-<script src="orbit3d.js?v=202612131615"></script>
-<script src="raid3d.js?v=202612131615"></script><!-- night watch (raid team): the island test as a watch at the gate -->
+<script src="vendor/three.min.js?v=202612131640"></script>
+<script src="vendor/GLTFLoader.js?v=202612131640"></script>
+<script src="models/hero.js?v=202612131640"></script>
+<script src="models/heroidle.js?v=202612131640"></script>
+<script src="models/tower.js?v=202612131640"></script>
+<script src="models/pod.js?v=202612131640"></script>
+<script src="models/tree.js?v=202612131640"></script>
+<script src="models/watchfire.js?v=202612131640"></script><!-- night watch (raid team): the watch-fire he owns -->
+<script src="world3d.js?v=202612131640"></script>
+<script src="orbit3d.js?v=202612131640"></script>
+<script src="raid3d.js?v=202612131640"></script><!-- night watch (raid team): the island test as a watch at the gate -->
 <script>
 (function () {
   const W = window.WT, $ = id => document.getElementById(id);
@@ -4720,12 +4720,31 @@
       return;
     }
     W.sfx("notyet"); $("ansLine").classList.add("bad");
-    f.className = "fb"; f.textContent = "Not yet. You will learn it soon.";
-    const sh = $("qkShow"); sh.innerHTML = rescueWordHtml(hintGroups(w.word, w.chunks), true, firstDiff(a, w.word)); sh.hidden = false;
+    f.className = "fb"; f.textContent = "Not yet. Look. Type it.";
+    const groups = hintGroups(w.word, w.chunks), sh = $("qkShow");
+    sh.innerHTML = rescueWordHtml(groups, true, firstDiff(a, w.word)); sh.hidden = false;
     W.speak(w.word, { slow: true });
-    // a double press of Enter (the second one lands on Next) must not skip the right spelling: Next waits a moment
-    const shownAt = Date.now();
-    $("go").hidden = false; $("go").onclick = () => { if (cur() === it && Date.now() - shownAt >= ansGuardMs()) nextStep(); }; $("go").focus();
+    // He types it right before he goes on (the tutor, 13 December: "he is supposed to get it right before able to proceed to
+    // the next item, he cannot skip any of the steps"). The first try alone still decides known / waiting (her 23 November
+    // rule); this second typing is copied from the word shown, is not a try of his record (no attempt row) and pays nothing.
+    // Only an event "quick_retyped" { word, misses } for her day page. No Next button: the only way on is the right spelling.
+    const inp = $("ans"), rt = { misses: 0 };
+    inp.readOnly = false; inp.value = ""; inp.placeholder = "type it here"; $("check").disabled = false; inp.focus();
+    inp.addEventListener("input", () => { if (!$("ansLine").classList.contains("bad")) return; $("ansLine").classList.remove("bad"); });
+    $("wf").onsubmit = e => {
+      e.preventDefault(); if (inp.readOnly || cur() !== it || q !== qq) return;
+      const v = norm(inp.value); if (!v) return;
+      if (v === W.key(w.word)) {
+        inp.readOnly = true; $("check").disabled = true; $("ansLine").classList.remove("bad"); $("ansLine").classList.add("good");
+        W.sfx("right"); f.className = "fb good"; f.innerHTML = ICON("check") + "Yes! Now you have it.";
+        sh.innerHTML = rescueWordHtml(groups, true, -1);
+        logEvent("quick_retyped", { word: w.word, misses: rt.misses });
+        later(() => { if (cur() === it && q === qq) nextStep(); }, 1200);
+        return;
+      }
+      rt.misses++; W.sfx("notyet"); $("ansLine").classList.add("bad"); f.className = "fb"; f.textContent = "Not yet. Look here.";
+      sh.innerHTML = rescueWordHtml(groups, true, firstDiff(v, w.word)); W.speak(w.word, { slow: true }); inp.focus();
+    };
   }
   // The line about what he knew, on the stop point after the quick check ("Quick check done."); never a count that reads 0.
   function quickSummary() {
@@ -4944,7 +4963,7 @@
     "Fill the gap": "填空", "A sentence": "一个句子", "A short chat": "小对话", "Read. Tap the best answer.": "读一读。点最合适的回答。", "Not yet. Try another answer.": "还没对。换一个回答试试。",
     "Skip": "跳过",
     "Tap the words in order.": "按顺序点这些词。", "Not yet. Which word comes next?": "还没对。下一个词是哪个？",
-    "Copy the sentence": "抄句子", "Copy the sentence.": "把这个句子抄一遍。", "Yes! You copied it.": "对了！你抄对了。",
+    "Not yet. Look. Type it.": "还没对。看一看，把它打出来。", "Copy the sentence": "抄句子", "Copy the sentence.": "把这个句子抄一遍。", "Yes! You copied it.": "对了！你抄对了。",
     "Say the word.": "把这个词读出来。", "Slowly": "慢慢听",
     "Look and copy": "看一看，抄一抄", "Look. Copy it.": "看一看。抄一遍。", "Now from memory.": "现在不看，自己打出来。", "You have it.": "你记住了。", "Type it from memory.": "不看，把它打出来。",
     "Not yet. Look here.": "还没对。看这里。", "Not yet. Look here. Copy it.": "还没对。看这里。再抄一遍。", "Good. You copied it.": "好。你抄对了。",

@@ -25,7 +25,7 @@
      Hints on a typing page: hint (n, auto), rescue ("Look and copy") -> joined to the try they came before
      New words: Meet: clap (on: "meet"), piece_tapped inside a level
      Old words: step_done (bubbles, gap, talk) -> only the try it closes; Orbit's training: training_start, training_done
-     Quick check: quick, quick_done; Pair game: pair, pairs_done
+     Quick check: quick, quick_done, quick_retyped; Pair game: pair, pairs_done
      Sentences: step_done (tiles), sentence_copied, sentence_skipped, sentence_none, sentence_saved (older saves: his own sentence)
      Never-taught word: probe, probe_slow; One more time: again
      Story: story_opened, story_heard, story_zh, story_answer, story_choice (the answer he tapped, and the question), story_done, hut_story_tab
@@ -102,7 +102,7 @@
   const EV_PART = {
     mail_opened: "mail", card_turned: "mail", card_heard: "mail", flashcard_viewed: "mail", say: "mail", voice_ok: "mail", voice_self: "mail",
     card_game_done: "mail", game_meaning: "mail", game_sentence: "mail", ready: "mail", letter_reply: "mail",
-    clap: "new", training_start: "training", training_done: "training", quick: "quick", quick_done: "quick", pair: "pairs", pairs_done: "pairs",
+    clap: "new", training_start: "training", training_done: "training", quick: "quick", quick_done: "quick", quick_retyped: "quick", pair: "pairs", pairs_done: "pairs",
     sentence_copied: "sentence", sentence_skipped: "sentence", sentence_none: "sentence", sentence_saved: "sentence",
     probe: "probe", probe_slow: "probe", again: "again",
     story_opened: "story", story_heard: "story", story_zh: "story", story_answer: "story", story_choice: "story", story_done: "story", hut_story_tab: "story",
@@ -314,7 +314,9 @@
       note = "Orbit's training is from an older version of the game.";
     } else if (p === "quick") {
       if (!qs.length) return null;
-      rows = qs.map(q => qHtml(esc(q.word), "Listen and type, one try", q));
+      // 13 December: after a miss he types the shown word right before he goes on (event quick_retyped); the first try alone counts
+      rows = qs.map(q => { const rt = ev("quick_retyped").find(e => key(e.detail.word) === key(q.word));
+        return qHtml(esc(q.word), "Listen and type, the first try counts", q) + (rt ? '<p class="tdv-note">Then he typed it right from the word shown' + (rt.detail.misses ? " (" + (rt.detail.misses + 1) + " tries)" : "") + ".</p>" : ""); });
       const known = qs.filter(q => q.firstRight && !q.maxHints).length;
       summary = typingSummary(qs, "short word") + (known ? "; " + known + " right with no hint (these count as known)" : "");
     } else if (p === "pairs") {
